@@ -1,11 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { apps, dockApps } from '../data/apps';
-import { useDhakaTime } from '../hooks/useDhakaTime';
+import StatusMenus from './StatusMenus';
 
-export default function MenuBar({ activeId, open, dispatch, appearance }) {
+export default function MenuBar({ activeId, open, dispatch, onSearch, appearance }) {
   const [menu, setMenu] = useState(null);
   const bar = useRef(null);
-  const time = useDhakaTime();
+  const hoveredAt = useRef(0);
+
+  // With a menu open, pointing at another one switches to it. A click that lands
+  // just after that switch is meant to open the menu, so it must not close it.
+  const hoverMenu = (id) => {
+    if (!menu || menu === id) return;
+    hoveredAt.current = performance.now();
+    setMenu(id);
+  };
+  const toggleMenu = (id) => {
+    if (menu !== id) setMenu(id);
+    else if (performance.now() - hoveredAt.current > 400) setMenu(null);
+  };
 
   useEffect(() => {
     if (!menu) return undefined;
@@ -40,8 +52,8 @@ export default function MenuBar({ activeId, open, dispatch, appearance }) {
       <span className="menubar-logo" aria-hidden="true">M</span>
       <span className="menubar-app">{activeId ? apps[activeId].name : 'Golam Morshed'}</span>
       {Object.entries(menus).map(([name, items]) => (
-        <div className="menu" key={name} onPointerEnter={() => { if (menu) setMenu(name); }}>
-          <button type="button" aria-expanded={menu === name} onClick={() => setMenu(menu === name ? null : name)}>{name}</button>
+        <div className="menu" key={name} onPointerEnter={() => hoverMenu(name)}>
+          <button type="button" aria-expanded={menu === name} onClick={() => toggleMenu(name)}>{name}</button>
           {menu === name && (
             <ul className="menu-list">
               {items.map(([label, run, checked, disabled]) => (
@@ -57,30 +69,7 @@ export default function MenuBar({ activeId, open, dispatch, appearance }) {
       ))}
       <button type="button" className="menubar-strong" onClick={() => open('quickview')}>For recruiters</button>
       <span className="menubar-space" />
-      <button
-        type="button"
-        className="theme-button"
-        aria-label={`Switch to ${appearance.dark ? 'light' : 'dark'} mode`}
-        onClick={() => appearance.setTheme(appearance.dark ? 'light' : 'dark')}
-      >
-        <ThemeGlyph dark={appearance.dark} />
-      </button>
-      <span className="menubar-time">Dhaka, {time}</span>
+      <StatusMenus menu={menu} hoverMenu={hoverMenu} toggleMenu={toggleMenu} onSearch={() => { setMenu(null); onSearch(); }} appearance={appearance} />
     </header>
-  );
-}
-
-export function ThemeGlyph({ dark }) {
-  return (
-    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-      {dark ? (
-        <g fill="currentColor" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5" />
-        </g>
-      ) : (
-        <path fill="currentColor" d="M20.500 14.300A8.700 8.700 0 0 1 9.700 3.500a8.700 8.700 0 1 0 10.800 10.800Z" />
-      )}
-    </svg>
   );
 }

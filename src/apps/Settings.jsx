@@ -1,16 +1,19 @@
+import { useId } from 'react';
+
 const options = {
   theme: { auto: 'Match device', light: 'Light', dark: 'Dark' },
   accent: { blue: 'Blue', red: 'Red', green: 'Green', orange: 'Orange', purple: 'Purple' },
   wallpaper: { river: 'River', plaid: 'Plaid', sunset: 'Sunset', forest: 'Forest' },
 };
 
-function Choice({ name, title, value, onChange }) {
+export function Choice({ name, title, value, onChange }) {
+  const group = useId();
   return (
     <fieldset className={`choice choice-${name}`}>
       <legend>{title}</legend>
       {Object.entries(options[name]).map(([id, label]) => (
         <label key={id}>
-          <input type="radio" name={name} checked={value === id} onChange={() => onChange(id)} />
+          <input type="radio" name={group} checked={value === id} onChange={() => onChange(id)} />
           <span className={`swatch ${name}-${id}`} />
           {label}
         </label>

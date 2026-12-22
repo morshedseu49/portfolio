@@ -3,6 +3,7 @@
 @import './desktop.css';
 @import './apps.css';
 @import './phone.css';
+@import './search.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; }

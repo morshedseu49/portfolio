@@ -27,12 +27,12 @@ const icons = [
   ['Say hi.txt', <File tag="CHAT" color="#0a8f4e" />, 'contact'],
 ];
 
-export default function Desktop({ windows, activeId, dispatch, open, appearance }) {
+export default function Desktop({ windows, activeId, dispatch, open, onSearch, appearance }) {
   const [sticky, setSticky] = useState(true);
 
   return (
     <div className="desktop">
-      <MenuBar activeId={activeId} open={open} dispatch={dispatch} appearance={appearance} />
+      <MenuBar activeId={activeId} open={open} dispatch={dispatch} onSearch={onSearch} appearance={appearance} />
       <main>
         {sticky && (
           <aside className="sticky" aria-label="Start here">
