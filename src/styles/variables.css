@@ -1,13 +1,40 @@
 :root {
-    --red: #ea2a35;
-    --red-light: #ff5c6a;
-    --dark: #393939;
-    --dark-900: #1b1b1b;
-    --dark-800: #242424;
-    --dark-700: #2f2f2f;
-    --light: #f5f6f8;
-    --text-muted: #a8adb7;
-    --gradient-primary: linear-gradient(135deg, #ea2a35 0%, #ff5c6a 100%);
-    --gradient-dark: linear-gradient(160deg, #1b1b1b 0%, #393939 100%);
-    --gradient-border: linear-gradient(135deg, rgba(234, 42, 53, .6), rgba(255, 92, 106, .15));
+  --font: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  color-scheme: light;
+  --window: #ffffff;
+  --side: #f1f3f7;
+  --bar: #f7f8fa;
+  --text: #1c1e24;
+  --soft: #5f6470;
+  --line: #dfe2e8;
+  --fill: #e6e9ef;
+  --glass: rgb(255 255 255 / .5);
+  --edge: rgb(0 0 0 / .14);
+  --accent: #0a63d8;
+  --on-accent: #ffffff;
 }
+:root[data-accent='red'] { --accent: #c4203a; }
+:root[data-accent='green'] { --accent: #0b7a45; }
+:root[data-accent='orange'] { --accent: #b34a00; }
+:root[data-accent='purple'] { --accent: #7a35c9; }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --window: #1d1f25;
+  --side: #26292f;
+  --bar: #2b2e35;
+  --text: #f2f3f6;
+  --soft: #a8adba;
+  --line: #383c45;
+  --fill: #363a44;
+  --glass: rgb(32 36 46 / .55);
+  --edge: rgb(255 255 255 / .16);
+  --accent: #62a8ff;
+  --on-accent: #06152b;
+}
+:root[data-theme='dark'][data-accent='red'] { --accent: #ff8291; }
+:root[data-theme='dark'][data-accent='green'] { --accent: #56d897; }
+:root[data-theme='dark'][data-accent='orange'] { --accent: #ffa35c; }
+:root[data-theme='dark'][data-accent='purple'] { --accent: #c39bff; }

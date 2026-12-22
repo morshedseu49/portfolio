@@ -1,46 +1,14 @@
-import './styles/global.css';
-
-import { useState, useEffect } from 'react';
-import Preloader from './components/common/Preloader';
-import Navbar from './components/layout/Navbar';
-import Hero from './sections/Hero';
-import About from './sections/About';
-import Experience from './sections/Experience';
-import Skills from './sections/Skills';
-import Projects from './sections/Projects';
-import Contact from './sections/Contact';
-import Footer from './components/layout/Footer';
-import BackToTop from './components/common/BackToTop';
+import Desktop from './components/Desktop';
+import Phone from './components/Phone';
+import { useAppearance } from './hooks/useAppearance';
+import { useIsPhone } from './hooks/useIsPhone';
+import { useWindows } from './hooks/useWindows';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const appearance = useAppearance();
+  const { windows, activeId, dispatch } = useWindows('notes');
+  const open = (id, target) => dispatch({ type: 'open', id, target });
 
-  useEffect(() => {
-    const handleLoad = () => {
-      setTimeout(() => setLoading(false), 500);
-    };
-    if (document.readyState === 'complete') {
-      handleLoad();
-    } else {
-      window.addEventListener('load', handleLoad);
-      return () => window.removeEventListener('load', handleLoad);
-    }
-  }, []);
-
-  return (
-    <>
-      {loading && <Preloader />}
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Contact />
-      </main>
-      <Footer />
-      <BackToTop />
-    </>
-  );
+  if (useIsPhone()) return <Phone appearance={appearance} />;
+  return <Desktop windows={windows} activeId={activeId} dispatch={dispatch} open={open} appearance={appearance} />;
 }

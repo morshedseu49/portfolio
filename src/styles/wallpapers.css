@@ -1,0 +1,22 @@
+/* Each wallpaper has a day and a night version. The swatches in Settings reuse them. */
+.wallpaper-river, [data-wallpaper='river'] #root {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23ffd9a0'/%3E%3Cstop offset='.35' stop-color='%2368b9ee'/%3E%3Cstop offset='1' stop-color='%231257b8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='1' y2='.6'%3E%3Cstop stop-color='%239fdcff'/%3E%3Cstop offset='1' stop-color='%231d6fd6'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='1' y2='.4'%3E%3Cstop stop-color='%232b8be6'/%3E%3Cstop offset='1' stop-color='%230a3c94'/%3E%3C/linearGradient%3E%3ClinearGradient id='d' x2='1' y2='.3'%3E%3Cstop stop-color='%23114fae'/%3E%3Cstop offset='1' stop-color='%23082660'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 0h1600v1000H0z'/%3E%3Cpath fill='url(%23b)' d='M0 420C300 260 520 640 860 470S1330 150 1600 260v740H0z'/%3E%3Cpath fill='url(%23c)' d='M0 640c260-150 470 190 830 40s520-260 770-190v510H0z'/%3E%3Cpath fill='url(%23d)' d='M0 830c330-120 560 110 900-10s470-150 700-110v290H0z'/%3E%3C/svg%3E") center / cover;
+}
+[data-theme='dark'] .wallpaper-river, [data-theme='dark'][data-wallpaper='river'] #root {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23392a86'/%3E%3Cstop offset='.4' stop-color='%23141a5c'/%3E%3Cstop offset='1' stop-color='%23050a26'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='1' y2='.6'%3E%3Cstop stop-color='%232a3da6'/%3E%3Cstop offset='1' stop-color='%230a1c60'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='1' y2='.4'%3E%3Cstop stop-color='%23104a9e'/%3E%3Cstop offset='1' stop-color='%23071540'/%3E%3C/linearGradient%3E%3ClinearGradient id='d' x2='1' y2='.3'%3E%3Cstop stop-color='%230a2c68'/%3E%3Cstop offset='1' stop-color='%23030a22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 0h1600v1000H0z'/%3E%3Cpath fill='url(%23b)' d='M0 420C300 260 520 640 860 470S1330 150 1600 260v740H0z'/%3E%3Cpath fill='url(%23c)' d='M0 640c260-150 470 190 830 40s520-260 770-190v510H0z'/%3E%3Cpath fill='url(%23d)' d='M0 830c330-120 560 110 900-10s470-150 700-110v290H0z'/%3E%3C/svg%3E") center / cover;
+}
+
+.wallpaper-plaid, [data-wallpaper='plaid'] #root {
+  background:
+    linear-gradient(90deg, transparent 0 24%, rgb(20 26 66 / .4) 24% 62%, transparent 62% 70%, rgb(255 255 255 / .35) 70% 72%, transparent 72% 75.500%, rgb(255 255 255 / .35) 75.500% 77.500%, transparent 77.500%) 0 0 / 168px 168px,
+    linear-gradient(transparent 0 24%, rgb(20 26 66 / .4) 24% 62%, transparent 62% 70%, rgb(255 255 255 / .28) 70% 72%, transparent 72% 75.500%, rgb(255 255 255 / .28) 75.500% 77.500%, transparent 77.500%) 0 0 / 168px 168px,
+    #b9233a;
+}
+.swatch.wallpaper-plaid { background-size: 40px 40px, 40px 40px, auto; }
+[data-theme='dark'][data-wallpaper='plaid'] #root, [data-theme='dark'] .wallpaper-plaid { background-color: #7a1526; }
+
+.wallpaper-sunset, [data-wallpaper='sunset'] #root { background: linear-gradient(165deg, #ffcf87, #ff8a73 45%, #b5487f 80%, #5a2f7e); }
+[data-theme='dark'] .wallpaper-sunset, [data-theme='dark'][data-wallpaper='sunset'] #root { background: linear-gradient(165deg, #a3483f, #6d2656 50%, #1f1440); }
+
+.wallpaper-forest, [data-wallpaper='forest'] #root { background: linear-gradient(160deg, #c8e6a0, #4fae83 45%, #0d5c50); }
+[data-theme='dark'] .wallpaper-forest, [data-theme='dark'][data-wallpaper='forest'] #root { background: linear-gradient(160deg, #2c6a4a, #0f4238 50%, #051c1b); }

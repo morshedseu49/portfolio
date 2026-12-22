@@ -1,0 +1,152 @@
+/* Menu bar */
+.menubar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 0 12px;
+  background: rgb(8 18 48 / .5);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  color: #fff;
+  font-size: 13.500px;
+  font-weight: 500;
+}
+.menubar button, .menubar-app { height: 22px; padding: 0 10px; border-radius: 5px; line-height: 22px; white-space: nowrap; }
+.menubar button:hover, .menubar button[aria-expanded='true'] { background: rgb(255 255 255 / .2); }
+.menubar :focus-visible { outline-color: #fff; outline-offset: -2px; }
+.menubar-logo { display: grid; place-items: center; width: 19px; height: 19px; margin-right: 4px; border-radius: 50%; background: #fff; color: #0b2a5b; font-size: 12px; font-weight: 800; }
+.menubar-app { font-weight: 700; }
+.menubar-strong { font-weight: 650; }
+.menubar-space { flex: 1; }
+.menubar .theme-button { display: grid; place-items: center; }
+.menubar-time { padding-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu { position: relative; }
+.menu-list {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  min-width: 190px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--window);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--edge), 0 14px 36px rgb(0 0 0 / .35);
+}
+.menubar .menu-list button { display: flex; width: 100%; height: 28px; line-height: 28px; }
+.menubar .menu-list button:hover:enabled { background: var(--accent); color: var(--on-accent); }
+.menubar .menu-list button:disabled { color: var(--soft); opacity: .6; cursor: default; }
+.menu-list span { width: 18px; }
+
+/* Desktop items */
+.desk-icons { position: absolute; top: 44px; right: 16px; display: grid; gap: 14px; }
+.desk-icons button { width: 92px; padding: 6px 4px; border-radius: 8px; color: #fff; font-size: 12.500px; font-weight: 550; line-height: 1.25; text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / .75); }
+.desk-icons button:hover { background: rgb(255 255 255 / .16); }
+.desk-icons svg { width: 58px; margin: 0 auto 5px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .3)); }
+.sticky {
+  position: absolute;
+  top: 54px;
+  left: 28px;
+  width: 200px;
+  padding: 16px;
+  rotate: -2deg;
+  border-radius: 4px;
+  background: #ffe978;
+  color: #3a3000;
+  font-size: 13.500px;
+  line-height: 1.45;
+  box-shadow: 0 12px 26px rgb(0 0 0 / .3);
+}
+.sticky-title { margin-bottom: 4px; font-size: 15px; font-weight: 700; }
+.sticky-close { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; font-size: 18px; line-height: 26px; text-align: center; }
+.sticky-button { width: 100%; margin-top: 12px; padding: 8px; border-radius: 7px; background: #2b2400; color: #fff; font-weight: 600; text-align: center; }
+
+/* Windows */
+.window {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  min-width: 340px;
+  min-height: 240px;
+  max-width: 100vw;
+  max-height: calc(100dvh - 36px);
+  overflow: hidden;
+  resize: both;
+  border-radius: 14px;
+  background: var(--window);
+  box-shadow: 0 0 0 1px var(--edge), 0 12px 30px rgb(0 0 0 / .25);
+}
+.window.active { box-shadow: 0 0 0 1px var(--edge), 0 26px 70px rgb(0 0 0 / .5); }
+.window:focus { outline: none; }
+.titlebar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bar);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.window-title { position: absolute; inset: 0 90px; overflow: hidden; font-size: 13.500px; font-weight: 650; line-height: 42px; text-align: center; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.window:not(.active) .window-title { color: var(--soft); }
+.lights { display: flex; gap: 2px; margin-left: -6px; }
+.light { position: relative; display: grid; place-items: center; width: 22px; height: 26px; color: transparent; font-size: 11px; font-weight: 800; line-height: 1; }
+.light::before { content: ''; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--line); z-index: -1; }
+.light { z-index: 0; }
+.active .light-close::before, .lights:hover .light-close::before { background: #ff5f57; }
+.active .light-min::before, .lights:hover .light-min::before { background: #febc2e; }
+.active .light-zoom::before, .lights:hover .light-zoom::before { background: #28c840; }
+.lights:hover .light, .light:focus-visible { color: rgb(0 0 0 / .65); }
+.window-body { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; }
+.window-terminal { background: #15171c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .window { animation: window-in .2s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes window-in { from { opacity: 0; transform: scale(.94); } }
+}
+
+/* Dock */
+.dock {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  z-index: 99999;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 9px 12px 12px;
+  translate: -50%;
+  border-radius: 24px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28), 0 10px 30px rgb(0 0 0 / .28);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+}
+.dock-item { position: relative; display: block; width: 52px; transform-origin: bottom; transition: width .16s, margin .16s; }
+.dock-item:hover { width: 74px; }
+.dock-item:has(+ .dock-item:hover), .dock-item:hover + .dock-item { width: 62px; }
+.dock-label {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  padding: 4px 11px;
+  translate: -50%;
+  border-radius: 7px;
+  background: var(--window);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.dock-item:hover .dock-label, .dock-item:focus-visible .dock-label { opacity: 1; }
+.dock-dot { position: absolute; bottom: -8px; left: 50%; width: 5px; height: 5px; translate: -50%; border-radius: 50%; background: var(--text); }
+.dock-line { align-self: stretch; width: 1px; margin: 4px 2px; background: rgb(255 255 255 / .4); }
