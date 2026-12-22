@@ -11,7 +11,7 @@ export const apps = {
   calendar: { name: 'Calendar', title: 'Calendar', width: 860, height: 600, type: 'Tools', blurb: 'Your time, my time, and a way to book a call.' },
   resume: { name: 'Resume', title: 'Golam_Morshed_Resume.pdf', width: 760, height: 640, type: 'Stories', blurb: 'Read or download the PDF.' },
   terminal: { name: 'Terminal', title: 'morshed@portfolio: ~', width: 680, height: 430, type: 'Tools', blurb: 'For the curious. Type help to start.' },
-  settings: { name: 'Settings', title: 'Settings', width: 760, height: 540, type: 'Tools', blurb: 'Change the theme, wallpaper, dock and more.' },
+  settings: { name: 'Settings', title: 'Settings', width: 880, height: 600, type: 'Tools', blurb: 'Change the theme, wallpaper, dock and more.' },
   quickview: { name: 'Quick View', title: 'For recruiters', width: 760, height: 640, type: 'Stories', blurb: 'A 30-second summary for recruiters.' },
   casestudies: { name: 'Case Studies', title: 'Case Studies', width: 900, height: 580, type: 'Stories', blurb: 'My public projects as short slideshows.' },
   playbook: { name: 'Playbook', title: 'Playbook', width: 860, height: 560, type: 'Stories', blurb: 'How I build software, in seven chapters.' },

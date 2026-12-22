@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hotspot, known, others as otherNetworks } from '../data/networks';
 import Switch from './Switch';
 import ThemeGlyph from './ThemeGlyph';
 import { useBattery, useFullscreen, useOnline } from '../hooks/useDevice';
@@ -84,15 +85,15 @@ function WifiPanel({ online, system, openSettings }) {
         <>
           <hr />
           <p className="panel-label">Personal Hotspot</p>
-          {network("Morshed's Phone", 'badge-green', <Icon><rect x="7.5" y="3" width="9" height="18" rx="2.5" /><path d="M11 17.500h2" /></Icon>, '5G')}
+          {network(hotspot, 'badge-green', <Icon><rect x="7.5" y="3" width="9" height="18" rx="2.5" /><path d="M11 17.500h2" /></Icon>, '5G')}
           <hr />
           <p className="panel-label">Known Network</p>
-          {network('Morshed-5G', 'badge-blue', <WifiIcon online />, <Icon><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Icon>)}
+          {network(known, 'badge-blue', <WifiIcon online />, <Icon><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Icon>)}
           <hr />
           <button type="button" className="panel-row" aria-expanded={others} onClick={() => setOthers(!others)}>
             Other Networks<small className="chevron"><Icon><path d="m9 6 6 6-6 6" /></Icon></small>
           </button>
-          {others && <p className="panel-note">No other networks nearby.</p>}
+          {others && otherNetworks.map((name) => <div key={name}>{network(name, 'badge-blue', <WifiIcon online />, '')}</div>)}
         </>
       )}
       <hr />
