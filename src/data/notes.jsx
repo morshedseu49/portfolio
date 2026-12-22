@@ -25,7 +25,10 @@ export const notes = [
           <li><AppLink onClick={() => open('projects')}>Projects</AppLink>: the systems I have built</li>
           <li><AppLink onClick={() => open('resume')}>Resume</AppLink>: read it or download the PDF</li>
           <li><AppLink onClick={() => open('terminal')}>Terminal</AppLink>: type <code>help</code> to look around</li>
-          <li><AppLink onClick={() => open('contact')}>Contact</AppLink>: send me a message</li>
+          <li><AppLink onClick={() => open('casestudies')}>Case Studies</AppLink>: public projects as short slideshows</li>
+          <li><AppLink onClick={() => open('messages')}>Messages</AppLink>: ask me something</li>
+          <li><AppLink onClick={() => open('contact')}>Mail</AppLink>: write to me</li>
+          <li><AppLink onClick={() => open('arcade')}>Arcade</AppLink>: four quick games</li>
         </ul>
       </>
     ),

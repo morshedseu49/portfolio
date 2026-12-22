@@ -1,17 +1,21 @@
 import AppIcon from './AppIcon';
 import { apps, dockApps } from '../data/apps';
 import { external, github, linkedin } from '../data/links';
+import { threads } from '../data/questions';
 
-export default function Dock({ windows, open }) {
+export default function Dock({ windows, open, system, desk }) {
+  const unread = threads.length - desk.read.length;
+  const item = (id) => (
+    <button type="button" className={`dock-item dock-${id}`} key={id} onClick={() => open(id)}>
+      <AppIcon id={id} />
+      <span className="dock-label">{apps[id].name}</span>
+      {id === 'messages' && unread > 0 && <span className="count">{unread}<span className="sr-only"> new</span></span>}
+      {windows.some((win) => win.id === id) && <span className="dock-dot" />}
+    </button>
+  );
   return (
-    <nav className="dock" aria-label="Apps">
-      {dockApps.map((id) => (
-        <button type="button" className="dock-item" key={id} onClick={() => open(id)}>
-          <AppIcon id={id} />
-          <span className="dock-label">{apps[id].name}</span>
-          {windows.some((win) => win.id === id) && <span className="dock-dot" />}
-        </button>
-      ))}
+    <nav className={`dock${system.prefs.magnify ? ' magnify' : ''}`} aria-label="Apps" style={{ '--dock-size': `${system.prefs.dock}px` }}>
+      {dockApps.map(item)}
       <span className="dock-line" />
       {[['github', github], ['linkedin', linkedin]].map(([id, link]) => (
         <a className="dock-item" key={id} href={link.href} {...external}>
@@ -19,6 +23,7 @@ export default function Dock({ windows, open }) {
           <span className="dock-label">{link.title}</span>
         </a>
       ))}
+      {item('bin')}
     </nav>
   );
 }

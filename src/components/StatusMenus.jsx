@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Switch from './Switch';
 import ThemeGlyph from './ThemeGlyph';
 import { useBattery, useFullscreen, useOnline } from '../hooks/useDevice';
 import { clockTime, useNow } from '../hooks/useNow';
@@ -23,7 +24,7 @@ const WifiIcon = ({ online }) => (
   </Icon>
 );
 
-function Calendar({ now }) {
+function Calendar({ now, clock24, open }) {
   const year = now.getFullYear();
   const month = now.getMonth();
   const blanks = (new Date(year, month, 1).getDay() + 6) % 7;
@@ -38,14 +39,11 @@ function Calendar({ now }) {
           <li key={i} aria-current={i + 1 === now.getDate() ? 'date' : undefined}>{i + 1}</li>
         ))}
       </ol>
-      <p className="calendar-dhaka">It's <strong>{clockTime(now, 'Asia/Dhaka')}</strong> for me in Dhaka.</p>
+      <p className="calendar-dhaka">It's <strong>{clockTime(now, { timeZone: 'Asia/Dhaka', clock24 })}</strong> for me in Dhaka.</p>
+      <button type="button" className="panel-row" onClick={() => open('calendar')}>Open Calendar…</button>
     </div>
   );
 }
-
-const Switch = ({ label, on, onChange }) => (
-  <button type="button" role="switch" className="switch" aria-label={label} aria-checked={on} onClick={onChange}><span /></button>
-);
 
 function BatteryPanel({ battery, system, openSettings }) {
   let source = "This browser doesn't share battery details";
@@ -160,12 +158,14 @@ function ControlCentre({ system, appearance }) {
   );
 }
 
-export default function StatusMenus({ menu, hoverMenu, toggleMenu, onSearch, openSettings, system, appearance }) {
+export default function StatusMenus({ menu, hoverMenu, toggleMenu, onSearch, open, system, appearance }) {
   const battery = useBattery();
   const online = useOnline();
   const now = useNow();
 
-  const date = `${now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '')} ${clockTime(now)}`;
+  const { clock24, date: showDate } = system.prefs;
+  const day = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+  const date = `${showDate ? `${day} ` : ''}${clockTime(now, { clock24 })}`;
 
   const item = (id, label, icon, panel) => (
     <div className="menu menu-right" onPointerEnter={() => hoverMenu(id)}>
@@ -176,8 +176,8 @@ export default function StatusMenus({ menu, hoverMenu, toggleMenu, onSearch, ope
 
   return (
     <>
-      {item('battery', 'Battery', <BatteryIcon battery={battery} />, <BatteryPanel battery={battery} system={system} openSettings={openSettings} />)}
-      {item('wifi', 'Wi-Fi', <WifiIcon online={online && system.wifi} />, <WifiPanel online={online} system={system} openSettings={openSettings} />)}
+      {item('battery', 'Battery', <BatteryIcon battery={battery} />, <BatteryPanel battery={battery} system={system} openSettings={() => open('settings', 'battery')} />)}
+      {item('wifi', 'Wi-Fi', <WifiIcon online={online && system.wifi} />, <WifiPanel online={online} system={system} openSettings={() => open('settings', 'wifi')} />)}
       <button type="button" className="status-button" aria-label="Search" title="Search (Ctrl K or ⌘ K)" onClick={onSearch}>
         <Icon><circle cx="10.500" cy="10.500" r="6.500" /><path d="m15.500 15.500 5 5" /></Icon>
       </button>
@@ -187,7 +187,7 @@ export default function StatusMenus({ menu, hoverMenu, toggleMenu, onSearch, ope
           <rect x="3" y="13.500" width="18" height="7" rx="3.500" fill="currentColor" />
         </Icon>
       ), <ControlCentre system={system} appearance={appearance} />)}
-      {item('clock', `Calendar, ${date}`, <span className="menubar-time">{date}</span>, <Calendar now={now} />)}
+      {item('clock', `Calendar, ${date}`, <span className="menubar-time">{date}</span>, <Calendar now={now} clock24={clock24} open={open} />)}
     </>
   );
 }

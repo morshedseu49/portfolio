@@ -11,3 +11,9 @@
 .spotlight li span { color: var(--soft); font-size: 13.500px; }
 .spotlight [aria-selected='true'] { background: var(--accent); color: var(--on-accent); }
 .spotlight [aria-selected='true'] span { color: inherit; }
+.spotlight .suggesting { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.spotlight .suggesting li:not(.is-app) { grid-column: 1 / -1; }
+.spotlight .suggesting .is-app { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 9px; }
+.spotlight .suggesting .is-app .app-icon { width: 46px; }
+.spotlight .suggesting .is-app strong { font-size: 13px; }
+.spotlight .suggesting .is-app span { display: none; }
