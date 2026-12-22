@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { apps, dockApps } from '../data/apps';
 import StatusMenus from './StatusMenus';
 
-export default function MenuBar({ activeId, open, dispatch, onSearch, appearance }) {
+export default function MenuBar({ activeId, open, dispatch, onSearch, system, appearance }) {
   const [menu, setMenu] = useState(null);
   const bar = useRef(null);
   const hoveredAt = useRef(0);
@@ -69,7 +69,7 @@ export default function MenuBar({ activeId, open, dispatch, onSearch, appearance
       ))}
       <button type="button" className="menubar-strong" onClick={() => open('quickview')}>For recruiters</button>
       <span className="menubar-space" />
-      <StatusMenus menu={menu} hoverMenu={hoverMenu} toggleMenu={toggleMenu} onSearch={() => { setMenu(null); onSearch(); }} appearance={appearance} />
+      <StatusMenus menu={menu} hoverMenu={hoverMenu} toggleMenu={toggleMenu} onSearch={() => { setMenu(null); onSearch(); }} openSettings={() => { setMenu(null); open('settings'); }} system={system} appearance={appearance} />
     </header>
   );
 }

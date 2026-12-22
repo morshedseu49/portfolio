@@ -10,6 +10,8 @@
   --soft: #5f6470;
   --line: #dfe2e8;
   --fill: #e6e9ef;
+  --panel: #dadcec;
+  --tile: #ffffff;
   --glass: rgb(255 255 255 / .5);
   --edge: rgb(0 0 0 / .14);
   --accent: #0a63d8;
@@ -29,6 +31,8 @@
   --soft: #a8adba;
   --line: #383c45;
   --fill: #363a44;
+  --panel: #2b2e3c;
+  --tile: #3b3f50;
   --glass: rgb(32 36 46 / .55);
   --edge: rgb(255 255 255 / .16);
   --accent: #62a8ff;

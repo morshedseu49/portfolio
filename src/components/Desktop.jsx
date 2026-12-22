@@ -4,6 +4,7 @@ import Dock from './Dock';
 import Window from './Window';
 import { live, projects } from '../data/projects';
 import { appViews } from '../apps';
+import { useSystem } from '../hooks/useSystem';
 
 const Folder = () => (
   <svg viewBox="0 0 64 54" aria-hidden="true">
@@ -29,12 +30,13 @@ const icons = [
 
 export default function Desktop({ windows, activeId, dispatch, open, onSearch, appearance }) {
   const [sticky, setSticky] = useState(true);
+  const system = useSystem();
 
   return (
     <div className="desktop">
-      <MenuBar activeId={activeId} open={open} dispatch={dispatch} onSearch={onSearch} appearance={appearance} />
+      <MenuBar activeId={activeId} open={open} dispatch={dispatch} onSearch={onSearch} system={system} appearance={appearance} />
       <main>
-        {sticky && (
+        {sticky && !system.focus && (
           <aside className="sticky" aria-label="Start here">
             <button type="button" className="sticky-close" aria-label="Remove note" onClick={() => setSticky(false)}>×</button>
             <p className="sticky-title">Start here 👋</p>
@@ -42,7 +44,7 @@ export default function Desktop({ windows, activeId, dispatch, open, onSearch, a
             <button type="button" className="sticky-button" onClick={() => open('projects')}>See all projects</button>
           </aside>
         )}
-        <ul className="desk-icons">
+        <ul className="desk-icons" hidden={system.focus}>
           {icons.map(([label, icon, app, target]) => (
             <li key={label}>
               <button type="button" onClick={() => open(app, target)}>{icon}<span>{label}</span></button>
@@ -59,6 +61,7 @@ export default function Desktop({ windows, activeId, dispatch, open, onSearch, a
         })}
       </main>
       <Dock windows={windows} open={open} />
+      {system.brightness < 100 && <div className="dimmer" style={{ opacity: (100 - system.brightness) / 100 }} />}
     </div>
   );
 }
