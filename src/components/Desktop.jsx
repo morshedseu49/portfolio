@@ -109,7 +109,7 @@ export default function Desktop({ windows, activeId, dispatch, appearance, syste
         })}
       </main>
       <Dock windows={windows} open={open} system={system} desk={desk} />
-      {!bare && <Guide tour={tour} setLayer={setLayer} />}
+      {!bare && <Guide tour={tour} setLayer={setLayer} shortcuts={system.prefs.shortcuts} />}
       {context && <ContextMenu {...context} onClose={closeContext} />}
       {layer === 'search' && <Search open={open} onClose={closeLayer} />}
       {layer === 'launchpad' && <Launchpad open={open} onClose={closeLayer} />}
