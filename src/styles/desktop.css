@@ -134,20 +134,27 @@
 .sticky {
   position: absolute;
   top: 54px;
-  left: 28px;
-  width: 200px;
-  padding: 16px;
-  rotate: -2deg;
-  border-radius: 4px;
-  background: #ffe978;
+  left: 26px;
+  width: 214px;
+  padding: 14px;
+  rotate: -1.500deg;
+  border-radius: 16px;
+  background: linear-gradient(#fff6ae, #ffe873);
   color: #3a3000;
   font-size: 13.500px;
-  line-height: 1.45;
-  box-shadow: 0 12px 26px rgb(0 0 0 / .3);
+  line-height: 1.4;
+  box-shadow: 0 12px 28px rgb(0 0 0 / .3);
 }
-.sticky-title { margin-bottom: 4px; font-size: 15px; font-weight: 700; }
-.sticky-close { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; font-size: 18px; line-height: 26px; text-align: center; }
-.sticky-button { width: 100%; margin-top: 12px; padding: 8px; border-radius: 7px; background: #2b2400; color: #fff; font-weight: 600; text-align: center; }
+.sticky-title { margin-bottom: 4px; font-size: 16px; font-weight: 700; }
+.sticky-close { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; line-height: 26px; text-align: center; }
+.sticky-close:hover { background: rgb(127 127 127 / .2); }
+.sticky-counts { display: flex; flex-wrap: wrap; gap: 1px 10px; margin: 7px 0 9px; color: #61541a; font-size: 12.500px; }
+.sticky-counts b { color: #3a3000; font-weight: 800; }
+.sticky-pill { padding: 3px 11px; border-radius: 99px; background: #3a3000; color: #ffe866; font-size: 12.500px; font-weight: 700; line-height: 18px; }
+.sticky-pill span { margin-left: 3px; }
+.sticky-pill:hover { background: #574900; }
+.sticky-button { width: 100%; margin-top: 10px; padding: 8px; border-radius: 10px; background: #1d1d1f; color: #fff; font-weight: 650; text-align: center; }
+.sticky-button:hover { background: #000; }
 
 /* Windows */
 .window {
