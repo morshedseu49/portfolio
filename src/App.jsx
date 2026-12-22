@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconArt } from './components/AppIcon';
 import Desktop from './components/Desktop';
 import Phone from './components/Phone';
 import { useAppearance } from './hooks/useAppearance';
@@ -27,5 +28,10 @@ export default function App() {
     stop: () => setGuide(null),
   };
   const shared = { appearance, system, desk, tour, layer, setLayer };
-  return isPhone ? <Phone {...shared} /> : <Desktop {...shared} {...desktop} />;
+  return (
+    <>
+      <IconArt />
+      {isPhone ? <Phone {...shared} /> : <Desktop {...shared} {...desktop} />}
+    </>
+  );
 }

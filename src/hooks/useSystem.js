@@ -8,7 +8,7 @@ const defaults = { dock: 50, magnify: true, icons: true, date: true, clock24: fa
 // how the desktop looks. Focus, Low Power, brightness and sound have a real effect on the page.
 export function useSystem() {
   const [state, setState] = useState({
-    wifi: true, network: 'Morshed-5G', bluetooth: true, airdrop: true, focus: false, lowPower: false, brightness: 100, volume: 60,
+    wifi: true, network: 'Morshed-5G', bluetooth: true, airdrop: true, focus: false, lowPower: false, brightness: 100, volume: 60, devices: ['keyboard', 'trackpad'],
   });
   const [saved, setSaved] = useSaved('preferences', defaults);
   const set = (key, value) => setState((old) => ({ ...old, [key]: value }));
