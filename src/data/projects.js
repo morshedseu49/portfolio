@@ -70,3 +70,5 @@ export const projects = [
     linkText: 'Personal Project',
   },
 ];
+
+export const live = projects.filter((project) => project.link);

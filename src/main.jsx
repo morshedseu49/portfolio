@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource-variable/anek-latin/wdth.css';
+import '@fontsource-variable/inter';
 import './styles/global.css';
 import App from './App';
 

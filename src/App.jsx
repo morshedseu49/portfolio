@@ -1,26 +1,14 @@
-import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import Hero from './sections/Hero';
-import Projects from './sections/Projects';
-import Experience from './sections/Experience';
-import Skills from './sections/Skills';
-import About from './sections/About';
-import Contact from './sections/Contact';
+import Desktop from './components/Desktop';
+import Phone from './components/Phone';
+import { useAppearance } from './hooks/useAppearance';
+import { useIsPhone } from './hooks/useIsPhone';
+import { useWindows } from './hooks/useWindows';
 
 export default function App() {
-  return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar />
-      <main id="main">
-        <Hero />
-        <Projects />
-        <Experience />
-        <Skills />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
+  const appearance = useAppearance();
+  const { windows, activeId, dispatch } = useWindows('notes');
+  const open = (id, target) => dispatch({ type: 'open', id, target });
+
+  if (useIsPhone()) return <Phone appearance={appearance} />;
+  return <Desktop windows={windows} activeId={activeId} dispatch={dispatch} open={open} appearance={appearance} />;
 }

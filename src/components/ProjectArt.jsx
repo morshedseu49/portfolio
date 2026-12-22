@@ -66,7 +66,7 @@ function Hsia() {
           {Array.from({ length: 9 }, (_, i) => (
             <g key={i}>
               <rect x={76 + i * 29} y={76 + r * 38} width="26" height="31" rx="3" fill="#29336b" />
-              <text className="art-flap" style={{ animationDelay: `${r * 0.35 + i * 0.07}s` }} x={89 + i * 29} y={99 + r * 38} textAnchor="middle" fill="#fff" fontSize="21" fontWeight="600">{name[i]}</text>
+              <text x={89 + i * 29} y={99 + r * 38} textAnchor="middle" fill="#fff" fontSize="21" fontWeight="600">{name[i]}</text>
               <path d={`M${76 + i * 29} ${91.5 + r * 38}h26`} stroke="#121838" strokeWidth="1.5" />
             </g>
           ))}

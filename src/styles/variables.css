@@ -1,29 +1,40 @@
-/* Red, navy and white come from the shirt in the portrait. */
 :root {
-  --red: #cf2740;
-  --navy: #1b2450;
-  --amber: #ffbe3d;
-  --font: 'Anek Latin Variable', 'Segoe UI', Arial, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   color-scheme: light;
-  --bg: #ffffff;
-  --surface: #eff2fb;
-  --text: #161d42;
-  --soft: #525b80;
-  --line: #d3daee;
-  --accent: #c41f38;
-  --hero: var(--red);
-  --chip: #ffffff;
+  --window: #ffffff;
+  --side: #f1f3f7;
+  --bar: #f7f8fa;
+  --text: #1c1e24;
+  --soft: #5f6470;
+  --line: #dfe2e8;
+  --fill: #e6e9ef;
+  --glass: rgb(255 255 255 / .5);
+  --edge: rgb(0 0 0 / .14);
+  --accent: #0a63d8;
+  --on-accent: #ffffff;
 }
+:root[data-accent='red'] { --accent: #c4203a; }
+:root[data-accent='green'] { --accent: #0b7a45; }
+:root[data-accent='orange'] { --accent: #b34a00; }
+:root[data-accent='purple'] { --accent: #7a35c9; }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d1230;
-  --surface: #171e47;
-  --text: #f1f3ff;
-  --soft: #adb6da;
-  --line: #2f3970;
-  --accent: #ff7d8d;
-  --hero: #a91c33;
-  --chip: #252e63;
+  --window: #1d1f25;
+  --side: #26292f;
+  --bar: #2b2e35;
+  --text: #f2f3f6;
+  --soft: #a8adba;
+  --line: #383c45;
+  --fill: #363a44;
+  --glass: rgb(32 36 46 / .55);
+  --edge: rgb(255 255 255 / .16);
+  --accent: #62a8ff;
+  --on-accent: #06152b;
 }
+:root[data-theme='dark'][data-accent='red'] { --accent: #ff8291; }
+:root[data-theme='dark'][data-accent='green'] { --accent: #56d897; }
+:root[data-theme='dark'][data-accent='orange'] { --accent: #ffa35c; }
+:root[data-theme='dark'][data-accent='purple'] { --accent: #c39bff; }
