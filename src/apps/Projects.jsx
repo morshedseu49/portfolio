@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react';
 import ProjectArt from '../components/ProjectArt';
-import { projects } from '../data/projects';
+import { kinds, projects } from '../data/projects';
 import { useKeys } from '../hooks/useKeys';
 import { useSaved } from '../hooks/useSaved';
 import { external } from '../data/links';
 
-const filters = {
-  'All projects': () => true,
-  Public: (project) => project.link,
-  Confidential: (project) => project.linkText === 'Confidential',
-  Personal: (project) => project.linkText === 'Personal Project',
-};
+const filters = { 'All projects': () => true, ...kinds };
 
 const none = [];
 

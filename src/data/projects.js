@@ -71,4 +71,11 @@ export const projects = [
   },
 ];
 
-export const live = projects.filter((project) => project.link);
+// Every project is one of these.
+export const kinds = {
+  Public: (project) => project.link,
+  Confidential: (project) => project.linkText === 'Confidential',
+  Personal: (project) => project.linkText === 'Personal Project',
+};
+
+export const live = projects.filter(kinds.Public);

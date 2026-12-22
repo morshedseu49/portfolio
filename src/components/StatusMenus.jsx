@@ -46,7 +46,7 @@ function Calendar({ now, clock24, open }) {
   );
 }
 
-function BatteryPanel({ battery, system }) {
+function BatteryPanel({ battery, system, openSettings }) {
   let source = "This browser doesn't share battery details";
   if (battery) source = `Power Source: ${battery.charging ? 'Power Adapter' : 'Battery'}`;
   return (
@@ -56,11 +56,13 @@ function BatteryPanel({ battery, system }) {
       <hr />
       <p className="panel-label">Energy Mode</p>
       <button type="button" className="panel-row" aria-pressed={system.lowPower} onClick={() => system.flip('lowPower')}>
-        <span className={`badge${system.lowPower ? ' badge-yellow' : ' badge-off'}`}><BatteryIcon battery={{ level: 25 }} /></span>
-        Low Power<small>{system.lowPower ? 'On' : 'Off'}</small>
+        <span className="panel-icon"><BatteryIcon battery={{ level: 0 }} /></span>
+        Low Power{system.lowPower && <span className="panel-tick" aria-hidden="true">✓</span>}
       </button>
       <hr />
       <p className="panel-note">{system.music.playing ? 'Using energy: Music' : 'No Apps Using Significant Energy'}</p>
+      <hr />
+      <button type="button" className="panel-row" onClick={openSettings}>Battery Settings…</button>
     </>
   );
 }
@@ -175,7 +177,7 @@ export default function StatusMenus({ menu, hoverMenu, toggleMenu, onSearch, ope
 
   return (
     <>
-      {item('battery', 'Battery', <BatteryIcon battery={battery} />, <BatteryPanel battery={battery} system={system} />)}
+      {item('battery', 'Battery', <BatteryIcon battery={battery} />, <BatteryPanel battery={battery} system={system} openSettings={() => open('settings', 'general')} />)}
       {item('wifi', 'Wi-Fi', <WifiIcon online={online && system.wifi} />, <WifiPanel online={online} system={system} openSettings={() => open('settings', 'wifi')} />)}
       <button type="button" className="status-button" aria-label="Search" title="Search (Ctrl K or ⌘ K)" onClick={onSearch}>
         <Icon><circle cx="10.500" cy="10.500" r="6.500" /><path d="m15.500 15.500 5 5" /></Icon>

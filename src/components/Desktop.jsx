@@ -11,7 +11,8 @@ import Search from './Search';
 import Shortcuts, { appKeys } from './Shortcuts';
 import Tour from './Tour';
 import Weather from './Weather';
-import { live, projects } from '../data/projects';
+import { kinds, projects } from '../data/projects';
+import { decks } from '../data/stories';
 import { appViews } from '../apps';
 import { useKeys } from '../hooks/useKeys';
 
@@ -93,8 +94,10 @@ export default function Desktop({ windows, activeId, dispatch, appearance, syste
           <aside className="sticky" aria-label="Start here">
             <button type="button" className="sticky-close" aria-label="Remove note" onClick={() => setSticky(false)}>×</button>
             <p className="sticky-title">Start here 👋</p>
-            <p>{projects.length} projects, including government, airport, military and banking systems. {live.length} are public websites.</p>
-            <button type="button" className="sticky-button" onClick={() => open('projects')}>See all projects</button>
+            <p>{projects.length} projects, including government, airport, military and banking systems.</p>
+            <p className="sticky-counts">{Object.entries(kinds).map(([name, test]) => <span key={name}><b>{projects.filter(test).length}</b> {name.toLowerCase()}</span>)}</p>
+            <button type="button" className="sticky-pill" onClick={() => open('casestudies')}>★ Case Studies <span>{decks.length}</span></button>
+            <button type="button" className="sticky-button" onClick={() => open('projects')}>See all projects →</button>
           </aside>
         )}
         {!bare && system.prefs.icons && <DeskIcons desk={desk} open={open} showMenu={showMenu} />}
@@ -109,7 +112,7 @@ export default function Desktop({ windows, activeId, dispatch, appearance, syste
         })}
       </main>
       <Dock windows={windows} open={open} system={system} desk={desk} />
-      {!bare && <Guide tour={tour} setLayer={setLayer} />}
+      {!bare && <Guide tour={tour} setLayer={setLayer} shortcuts={system.prefs.shortcuts} />}
       {context && <ContextMenu {...context} onClose={closeContext} />}
       {layer === 'search' && <Search open={open} onClose={closeLayer} />}
       {layer === 'launchpad' && <Launchpad open={open} onClose={closeLayer} />}

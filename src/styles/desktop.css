@@ -8,13 +8,12 @@
   gap: 2px;
   height: 28px;
   padding: 0 12px;
-  background: rgb(8 18 48 / .5);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
   color: #fff;
   font-size: 13.500px;
   font-weight: 500;
 }
+/* The blur is on its own layer, because panels inside a blurred element can't blur the desktop. */
+.menubar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(8 18 48 / .5); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); }
 .menubar > button, .menu > button, .menu-list button, .menubar-app { height: 22px; padding: 0 10px; border-radius: 5px; line-height: 22px; white-space: nowrap; }
 .menubar > button:hover, .menu > button:hover, .menu > button[aria-expanded='true'] { background: rgb(255 255 255 / .2); }
 .menubar :focus-visible { outline-color: #fff; outline-offset: -2px; }
@@ -55,13 +54,16 @@
   width: 320px;
   padding: 16px 18px;
   border-radius: 18px;
-  background: var(--panel);
+  background: var(--panel-glass);
+  backdrop-filter: blur(30px) saturate(1.5);
+  -webkit-backdrop-filter: blur(30px) saturate(1.5);
   color: var(--text);
   font-size: 15px;
   font-weight: 450;
   line-height: 1.4;
   box-shadow: 0 0 0 1px var(--edge), 0 18px 44px rgb(0 0 0 / .4);
 }
+[data-theme='light'] :is(.panel, .guide .menu-list) { --soft: #4b505c; }
 .menubar .panel :focus-visible { outline-color: var(--accent); outline-offset: 2px; }
 .panel hr { height: 1px; margin: 11px 0; border: 0; background: var(--edge); }
 .panel-title { font-size: 16px; font-weight: 700; }
@@ -69,14 +71,16 @@
 .panel-head span, .panel-note { color: var(--soft); font-size: 14px; }
 .panel-label { margin-bottom: 4px; color: var(--soft); font-size: 13.500px; font-weight: 650; }
 .panel-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 38px; border-radius: 8px; }
+.panel:not(.panel-control) .panel-row { width: calc(100% + 18px); margin: 0 -9px; padding: 0 9px; }
 .panel-row:hover { background: rgb(127 127 140 / .14); }
 .panel-row small { display: flex; align-items: center; margin-left: auto; color: var(--soft); font-size: 13.500px; }
 .panel-row .chevron { transition: transform .2s; }
 .panel-row[aria-expanded='true'] .chevron { transform: rotate(90deg); }
+.panel-icon { display: grid; color: var(--soft); }
+.panel-tick { margin-left: auto; color: var(--accent); font-size: 17px; font-weight: 700; }
 .badge { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; color: #fff; }
 .badge-blue { background: #0a6ff0; }
 .badge-green { background: #178f3c; }
-.badge-yellow { background: #ffd23e; color: #3a3000; }
 .badge-off { background: rgb(127 127 140 / .28); color: var(--text); }
 .switch { width: 46px; height: 27px; padding: 2px; border-radius: 99px; background: #85899a; transition: background-color .2s; }
 .switch span { display: block; width: 23px; height: 23px; border-radius: 50%; background: #fff; transition: transform .2s; }
@@ -107,7 +111,7 @@
 .control-extra[aria-pressed='true'] { background: #0a63d8; color: #fff; }
 
 .dimmer { position: fixed; inset: 0; z-index: 200000; background: #000; pointer-events: none; }
-.low-power .dock { background: var(--panel); }
+.low-power .dock, .low-power .panel, .low-power .guide .menu-list { background: var(--panel); }
 .low-power *, .low-power *::before, .low-power *::after { animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
 /* Calendar */
@@ -130,20 +134,27 @@
 .sticky {
   position: absolute;
   top: 54px;
-  left: 28px;
-  width: 200px;
-  padding: 16px;
-  rotate: -2deg;
-  border-radius: 4px;
-  background: #ffe978;
+  left: 26px;
+  width: 214px;
+  padding: 14px;
+  rotate: -1.500deg;
+  border-radius: 16px;
+  background: linear-gradient(#fff6ae, #ffe873);
   color: #3a3000;
   font-size: 13.500px;
-  line-height: 1.45;
-  box-shadow: 0 12px 26px rgb(0 0 0 / .3);
+  line-height: 1.4;
+  box-shadow: 0 12px 28px rgb(0 0 0 / .3);
 }
-.sticky-title { margin-bottom: 4px; font-size: 15px; font-weight: 700; }
-.sticky-close { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; font-size: 18px; line-height: 26px; text-align: center; }
-.sticky-button { width: 100%; margin-top: 12px; padding: 8px; border-radius: 7px; background: #2b2400; color: #fff; font-weight: 600; text-align: center; }
+.sticky-title { margin-bottom: 4px; font-size: 16px; font-weight: 700; }
+.sticky-close { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; line-height: 26px; text-align: center; }
+.sticky-close:hover { background: rgb(127 127 127 / .2); }
+.sticky-counts { display: flex; flex-wrap: wrap; gap: 1px 10px; margin: 7px 0 9px; color: #61541a; font-size: 12.500px; }
+.sticky-counts b { color: #3a3000; font-weight: 800; }
+.sticky-pill { padding: 3px 11px; border-radius: 99px; background: #3a3000; color: #ffe866; font-size: 12.500px; font-weight: 700; line-height: 18px; }
+.sticky-pill span { margin-left: 3px; }
+.sticky-pill:hover { background: #574900; }
+.sticky-button { width: 100%; margin-top: 10px; padding: 8px; border-radius: 10px; background: #1d1d1f; color: #fff; font-weight: 650; text-align: center; }
+.sticky-button:hover { background: #000; }
 
 /* Windows */
 .window {
@@ -237,10 +248,12 @@
 /* Guide, bottom right */
 .guide { position: fixed; right: 14px; bottom: 16px; z-index: 0; display: grid; justify-items: end; gap: 10px; }
 .guide:has(.menu-list) { z-index: 99998; }
-.guide-button { height: 36px; padding: 0 18px; border-radius: 99px; background: var(--window); color: var(--text); font-weight: 650; box-shadow: 0 0 0 1px var(--edge), 0 6px 18px rgb(0 0 0 / .3); }
-.guide-button:hover { background: var(--fill); }
-.guide .menu-list { position: static; min-width: 200px; }
-.guide .menu-list button, .guide .menu-list a { height: 34px; line-height: 34px; }
+.guide-button { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; border-radius: 99px; background: linear-gradient(#2f7de6, #1f6cd8); color: #fff; font-weight: 700; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 6px 18px rgb(0 0 0 / .3); }
+.guide-button:hover { background: #1a5fc2; }
+.guide .menu-list { position: static; min-width: 262px; margin-bottom: 28px; padding: 7px; border-radius: 14px; background: var(--panel-glass); backdrop-filter: blur(30px) saturate(1.5); -webkit-backdrop-filter: blur(30px) saturate(1.5); }
+.guide .menu-list button, .guide .menu-list a { height: 32px; padding: 0 12px; border-radius: 8px; font-size: 14.500px; font-weight: 450; line-height: 32px; }
+.guide .menu-list kbd { font-size: 14px; }
+.guide .menu-list [role='separator'] { background: var(--edge); }
 .guide-card { position: relative; margin-bottom: 28px; width: 286px; padding: 16px 18px 18px; border-radius: 16px; background: var(--window); box-shadow: 0 0 0 1px var(--edge), 0 16px 40px rgb(0 0 0 / .35); }
 .guide-card .button-row { margin-top: 12px; }
 .guide-card .button { min-height: 34px; padding: 0 14px; font-size: 14px; }

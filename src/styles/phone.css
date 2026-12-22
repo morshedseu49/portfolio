@@ -28,7 +28,7 @@
 .widget > strong { font-size: 15px; }
 .widget-row { margin-top: 9px; color: var(--soft); }
 .widget-row b { display: block; color: var(--text); font-size: 14px; font-weight: 650; }
-.widget-yellow { background: #ffe978; color: #3a3000; }
+.widget-yellow { background: linear-gradient(#fff6ae, #ffe873); color: #3a3000; }
 .widget-number { font-size: 46px; font-weight: 800; line-height: 1.05; }
 .widget-button { margin-top: auto; padding: 8px; border-radius: 9px; background: #2b2400; color: #fff; font-weight: 650; text-align: center; }
 .phone-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
