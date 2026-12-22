@@ -25,6 +25,7 @@ export function Privacy() {
       <p>Your theme, wallpaper, dock settings, notes, calendar events, favourites and game scores are saved on this device only. Clearing this site's data in your browser removes them.</p>
       <h3>What leaves your browser</h3>
       <ul>
+        <li>The weather card asks <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> for the weather in Dhaka. It doesn't use or send your location, but Open-Meteo sees that request.</li>
         <li>Opening the Activity app asks GitHub for my public profile, so GitHub sees that request.</li>
         <li>Mail opens your own email app. Nothing is sent until you send it there.</li>
         <li>Questions typed in Messages are answered in your browser and sent nowhere.</li>

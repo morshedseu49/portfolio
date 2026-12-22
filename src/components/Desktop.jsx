@@ -10,6 +10,7 @@ import Power from './Power';
 import Search from './Search';
 import Shortcuts, { appKeys } from './Shortcuts';
 import Tour from './Tour';
+import Weather from './Weather';
 import { live, projects } from '../data/projects';
 import { appViews } from '../apps';
 import { useKeys } from '../hooks/useKeys';
@@ -86,7 +87,8 @@ export default function Desktop({ windows, activeId, dispatch, appearance, syste
   return (
     <div className="desktop">
       <MenuBar {...shared} activeId={activeId} windows={windows} dispatch={dispatch} setLayer={setLayer} />
-      <main onContextMenu={(e) => { if (!e.target.closest('.window, .sticky')) showMenu(e); }}>
+      <main onContextMenu={(e) => { if (!e.target.closest('.window, .sticky, .weather')) showMenu(e); }}>
+        {!bare && <Weather clock24={system.prefs.clock24} />}
         {sticky && !bare && (
           <aside className="sticky" aria-label="Start here">
             <button type="button" className="sticky-close" aria-label="Remove note" onClick={() => setSticky(false)}>×</button>

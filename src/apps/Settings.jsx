@@ -4,7 +4,7 @@ import ContextMenu from '../components/ContextMenu';
 import Glyph from '../components/Glyph';
 import Switch from '../components/Switch';
 import portrait from '../assets/images/morshed-cutout.webp';
-import { useBattery, useOnline } from '../hooks/useDevice';
+import { useOnline } from '../hooks/useDevice';
 import { allApps } from '../data/apps';
 import { devices, hotspot, known, others } from '../data/networks';
 import { live, projects } from '../data/projects';
@@ -24,8 +24,7 @@ const panes = {
   wallpaper: { name: 'Wallpaper', color: '#1f9fd6', words: 'background desktop picture' },
   dock: { name: 'Desktop & Dock', color: '#606066', words: 'size icons magnify clean up', text: 'Adjust the dock and the icons on your desktop.' },
   menubar: { name: 'Menu Bar', color: '#606066', words: 'date clock 24-hour time', text: 'Choose what the menu bar shows.' },
-  focus: { name: 'Focus', color: '#5d55e0', words: 'quiet hide icons', text: 'Hides the desktop icons and the yellow note, so only your windows are left.' },
-  battery: { name: 'Battery', color: '#1c9a45', words: 'low power energy', text: 'Low Power turns off animation and blur.' },
+  focus: { name: 'Focus', color: '#5d55e0', words: 'quiet hide icons', text: 'Hides the desktop icons, the weather and the yellow note, so only your windows are left.' },
 };
 const phonePanes = ['appearance', 'wallpaper', 'general'];
 
@@ -56,7 +55,6 @@ export default function Settings({ target, appearance, system, desk, open, isPho
   const [details, setDetails] = useState(false);
   const [menu, setMenu] = useState(null);
   const closeMenu = useCallback(() => setMenu(null), []);
-  const battery = useBattery();
   const online = useOnline();
   const { prefs, setPref } = system;
 
@@ -183,15 +181,6 @@ export default function Settings({ target, appearance, system, desk, open, isPho
     ),
     menubar: () => <>{plainHead()}<Group>{pref('date', 'Show the date')}{pref('clock24', 'Use a 24-hour clock')}</Group></>,
     focus: () => <>{switchHead('focus')}<p className="set-note">Focus is {system.focus ? 'on' : 'off'}.</p></>,
-    battery: () => (
-      <>
-        {plainHead()}
-        <Group>
-          <Row label="Low Power"><Switch label="Low Power" on={system.lowPower} onChange={() => system.flip('lowPower')} /></Row>
-          <Row label="Your battery">{battery ? `${battery.level}%${battery.charging ? ', charging' : ''}` : 'Not shared by this browser'}</Row>
-        </Group>
-      </>
-    ),
   };
 
   const words = query.trim().toLowerCase();

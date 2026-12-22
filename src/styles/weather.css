@@ -1,0 +1,38 @@
+/* A small sea view: the sky above the horizon at 67%, water below it. */
+.weather {
+  --sky: #1c5fc4, #3d8be0 45%, #b4dcf8;
+  --sea: #2561a8, #123c78;
+  --light: #ffe9a0;
+  position: relative;
+  overflow: hidden;
+  width: 186px;
+  height: 186px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: linear-gradient(var(--sea)) bottom / 100% 33.500% no-repeat, linear-gradient(var(--sky)) top / 100% 67% no-repeat;
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 20 60 / .45);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), 0 12px 26px rgb(0 0 0 / .3);
+}
+.weather-night { --sky: #070d2b, #142055 55%, #35467f; --sea: #131d4a, #070c26; --light: #e9edff; }
+.weather-grey { --sky: #44566f, #66788f 50%, #a3b0be; --sea: #41546c, #28384c; }
+.weather-night.weather-grey { --sky: #141a29, #263044 55%, #414d63; --sea: #1c2536, #0f1522; }
+.weather p { position: relative; }
+.weather-place { display: flex; align-items: center; gap: 6px; font-size: 15.500px; font-weight: 700; line-height: 1.3; }
+.weather-now { font-size: 48px; font-weight: 450; line-height: 1.08; letter-spacing: -.02em; }
+.weather-time { padding-top: 14px; font-size: 27px; }
+.weather .weather-foot { position: absolute; bottom: 14px; left: 18px; font-size: 13.500px; font-weight: 550; line-height: 1.45; }
+.weather-foot strong { display: block; font-size: 14px; font-weight: 700; }
+.weather-sun { position: absolute; top: 27px; right: 36px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, var(--light)); box-shadow: 0 0 26px 12px color-mix(in srgb, var(--light) 32%, transparent); }
+.weather-shine { position: absolute; right: 38px; bottom: 12px; width: 18px; height: 45px; background: repeating-linear-gradient(#fff 0 2px, transparent 2px 7px); clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%); opacity: .6; }
+.weather-grey .weather-sun { opacity: .5; }
+.weather-grey .weather-shine { opacity: .2; }
+
+.desktop .weather { position: absolute; top: 46px; left: 28px; }
+.desktop .weather ~ .sticky { top: 252px; }
+/* On short screens there is only room for the note. */
+@media (max-height: 620px) {
+  .desktop .weather { display: none; }
+  .desktop .weather ~ .sticky { top: 54px; }
+}
+.phone .weather { width: 100%; height: 170px; margin-bottom: 18px; }

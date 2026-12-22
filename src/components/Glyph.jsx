@@ -7,7 +7,6 @@ const paths = {
   dock: <><rect x="3.500" y="5" width="17" height="14" rx="2.500" /><path d="M7 15.500h10" /></>,
   menubar: <><rect x="3.500" y="5" width="17" height="14" rx="2.500" /><path d="M3.500 9.300h17" /></>,
   focus: <path fill="currentColor" d="M20 14.200A8.300 8.300 0 0 1 9.800 4 8.300 8.300 0 1 0 20 14.200Z" />,
-  battery: <><rect x="2.500" y="7.500" width="16.500" height="9" rx="2.500" /><path d="M21.500 10.800v2.400M5.500 10.500v3M8.500 10.500v3" /></>,
   lock: <><rect x="5.500" y="11" width="13" height="9" rx="2" /><path d="M8.500 11V7.800a3.500 3.500 0 0 1 7 0V11" /></>,
   phone: <><rect x="7.500" y="3" width="9" height="18" rx="2.300" /><path d="M11 17.800h2" /></>,
   keyboard: <><rect x="2.500" y="6.500" width="19" height="11" rx="2.300" /><path d="M6 10h.1M9.500 10h.1M13 10h.1M16.500 10h.1M8 14h8" /></>,
