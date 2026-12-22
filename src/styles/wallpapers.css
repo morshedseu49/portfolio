@@ -20,3 +20,15 @@
 
 .wallpaper-forest, [data-wallpaper='forest'] #root { background: linear-gradient(160deg, #c8e6a0, #4fae83 45%, #0d5c50); }
 [data-theme='dark'] .wallpaper-forest, [data-theme='dark'][data-wallpaper='forest'] #root { background: linear-gradient(160deg, #2c6a4a, #0f4238 50%, #051c1b); }
+
+.wallpaper-aurora, [data-wallpaper='aurora'] #root { background: radial-gradient(90% 70% at 15% 20%, #7df0c8, transparent 65%), radial-gradient(80% 80% at 85% 30%, #7aa7ff, transparent 65%), linear-gradient(#4fc0c8, #2c4fa8); }
+[data-theme='dark'] .wallpaper-aurora, [data-theme='dark'][data-wallpaper='aurora'] #root { background: radial-gradient(90% 60% at 15% 15%, #1f9d7a, transparent 60%), radial-gradient(80% 70% at 85% 25%, #4b3fb5, transparent 65%), linear-gradient(#0a2036, #040a1c); }
+
+.wallpaper-dunes, [data-wallpaper='dunes'] #root { background: radial-gradient(120% 60% at 25% 108%, #b8693a 60%, transparent 60.300%), radial-gradient(130% 70% at 85% 112%, #d98f55 64%, transparent 64.300%), linear-gradient(#8fc7ea, #fbe3bd 70%); }
+[data-theme='dark'] .wallpaper-dunes, [data-theme='dark'][data-wallpaper='dunes'] #root { background: radial-gradient(120% 60% at 25% 108%, #3d2233 60%, transparent 60.300%), radial-gradient(130% 70% at 85% 112%, #5a3140 64%, transparent 64.300%), linear-gradient(#10142f, #6b3a55 75%); }
+
+.wallpaper-mint, [data-wallpaper='mint'] #root { background: linear-gradient(150deg, #d9f7ea, #8fdcc5 50%, #3aa08f); }
+[data-theme='dark'] .wallpaper-mint, [data-theme='dark'][data-wallpaper='mint'] #root { background: linear-gradient(150deg, #1d5a50, #0e3532 55%, #061a1a); }
+
+.wallpaper-night, [data-wallpaper='night'] #root { background: radial-gradient(70% 70% at 75% 15%, #4a55a8, transparent), linear-gradient(#27306e, #10142f); }
+[data-theme='dark'] .wallpaper-night, [data-theme='dark'][data-wallpaper='night'] #root { background: radial-gradient(70% 70% at 75% 15%, #1f2557, transparent), linear-gradient(#0c0f24, #04050d); }

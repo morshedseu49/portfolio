@@ -1,42 +1,93 @@
-import { useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import MenuBar from './MenuBar';
 import Dock from './Dock';
 import Window from './Window';
+import DeskIcons from './DeskIcons';
+import ContextMenu from './ContextMenu';
+import Guide from './Guide';
+import Launchpad from './Launchpad';
+import Power from './Power';
+import Search from './Search';
+import Shortcuts, { appKeys } from './Shortcuts';
+import Tour from './Tour';
 import { live, projects } from '../data/projects';
 import { appViews } from '../apps';
-import { useSystem } from '../hooks/useSystem';
+import { useKeys } from '../hooks/useKeys';
 
-const Folder = () => (
-  <svg viewBox="0 0 64 54" aria-hidden="true">
-    <path d="M3 9a5 5 0 0 1 5-5h15l6 6h27a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" fill="#3d9df0" />
-    <path d="M3 18h58v28a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z" fill="#79c3ff" />
-  </svg>
-);
-const File = ({ tag, color }) => (
-  <svg viewBox="0 0 64 54" aria-hidden="true">
-    <path d="M14 1h25l12 12v40H14Z" fill="#f4f6fa" /><path d="M39 1v12h12Z" fill="#c3cad8" />
-    <rect x="8" y="25" width="42" height="17" rx="3" fill={color} />
-    <text x="29" y="38" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">{tag}</text>
-  </svg>
-);
-
-const icons = [
-  ['For recruiters', <File tag="HIRE" color="#0a6fe8" />, 'quickview'],
-  ['Resume.pdf', <File tag="PDF" color="#d02b3f" />, 'resume'],
-  ['Projects', <Folder />, 'projects'],
-  ['Experience', <Folder />, 'notes', 'role-0'],
-  ['Say hi.txt', <File tag="CHAT" color="#0a8f4e" />, 'contact'],
-];
-
-export default function Desktop({ windows, activeId, dispatch, open, onSearch, appearance }) {
+export default function Desktop({ windows, activeId, dispatch, appearance, system, desk, tour, layer, setLayer }) {
   const [sticky, setSticky] = useState(true);
-  const system = useSystem();
+  const [context, setContext] = useState(null);
+  const closeContext = useCallback(() => setContext(null), []);
+  const closeLayer = () => setLayer(null);
+  const bare = system.focus;
 
+  const open = (id, target) => {
+    if (id === 'launchpad') { setLayer('launchpad'); return; }
+    dispatch({ type: 'open', id, target });
+    desk.visit(id);
+  };
+  const onWindow = (type) => () => { if (activeId) dispatch({ type, id: activeId }); };
+  const cycle = (by) => {
+    const shown = windows.filter((win) => !win.min);
+    const next = shown[(shown.findIndex((win) => win.id === activeId) + by + shown.length) % shown.length];
+    if (next) dispatch({ type: 'focus', id: next.id });
+  };
+
+  useEffect(() => {
+    const press = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setLayer('search');
+      }
+    };
+    window.addEventListener('keydown', press);
+    return () => window.removeEventListener('keydown', press);
+  }, [setLayer]);
+  useKeys(system.prefs.shortcuts, {
+    ...Object.fromEntries(Object.entries(appKeys).map(([key, id]) => [key, () => open(id)])),
+    '/': () => setLayer('search'),
+    '?': () => setLayer('shortcuts'),
+    w: onWindow('close'),
+    ']': () => cycle(1),
+    '[': () => cycle(-1),
+  }, false);
+
+  const showMenu = (e, item) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const box = e.currentTarget.getBoundingClientRect();
+    // Opened from the keyboard, the event has no pointer position.
+    const [x, y] = e.clientX || e.clientY ? [e.clientX, e.clientY] : [box.left + 20, box.top + 20];
+    setContext({
+      x,
+      y,
+      items: item ? [
+        ['Open', () => { if (item.app) open(item.app, item.target); }, !item.app],
+        ['Move to Bin', () => desk.bin(item.id)],
+        null,
+        ['Get Info', () => open('info', item.id)],
+        ['Rename', () => desk.setRenaming(item.id)],
+        null,
+        ['Clean Up', desk.tidy],
+      ] : [
+        ['New Folder', () => desk.addFolder({ x: x - 46, y: y - 30 })],
+        ['Get Info', () => open('info', 'desktop')],
+        null,
+        ['Change Wallpaper…', () => open('settings', 'wallpaper')],
+        ['Sort By Name', desk.sort],
+        ['Clean Up', desk.tidy],
+        null,
+        ['Show Desktop Settings', () => open('settings', 'dock')],
+      ],
+    });
+  };
+
+  const shared = { open, appearance, system, desk, tour };
   return (
     <div className="desktop">
-      <MenuBar activeId={activeId} open={open} dispatch={dispatch} onSearch={onSearch} system={system} appearance={appearance} />
-      <main>
-        {sticky && !system.focus && (
+      <MenuBar {...shared} activeId={activeId} windows={windows} dispatch={dispatch} setLayer={setLayer} />
+      <main onContextMenu={(e) => { if (!e.target.closest('.window, .sticky')) showMenu(e); }}>
+        {sticky && !bare && (
           <aside className="sticky" aria-label="Start here">
             <button type="button" className="sticky-close" aria-label="Remove note" onClick={() => setSticky(false)}>×</button>
             <p className="sticky-title">Start here 👋</p>
@@ -44,23 +95,25 @@ export default function Desktop({ windows, activeId, dispatch, open, onSearch, a
             <button type="button" className="sticky-button" onClick={() => open('projects')}>See all projects</button>
           </aside>
         )}
-        <ul className="desk-icons" hidden={system.focus}>
-          {icons.map(([label, icon, app, target]) => (
-            <li key={label}>
-              <button type="button" onClick={() => open(app, target)}>{icon}<span>{label}</span></button>
-            </li>
-          ))}
-        </ul>
+        {!bare && system.prefs.icons && <DeskIcons desk={desk} open={open} showMenu={showMenu} />}
         {windows.map((win) => {
           const View = appViews[win.id];
+          const active = win.id === activeId;
           return (
-            <Window key={win.id} win={win} active={win.id === activeId} dispatch={dispatch}>
-              <View target={win.target} open={open} appearance={appearance} />
+            <Window key={win.id} win={win} active={active} dispatch={dispatch}>
+              <Suspense fallback={<p className="empty">Loading…</p>}><View {...shared} target={win.target} active={active} /></Suspense>
             </Window>
           );
         })}
       </main>
-      <Dock windows={windows} open={open} />
+      <Dock windows={windows} open={open} system={system} desk={desk} />
+      {!bare && <Guide tour={tour} setLayer={setLayer} />}
+      {context && <ContextMenu {...context} onClose={closeContext} />}
+      {layer === 'search' && <Search open={open} onClose={closeLayer} />}
+      {layer === 'launchpad' && <Launchpad open={open} onClose={closeLayer} />}
+      {layer === 'shortcuts' && <Shortcuts onClose={closeLayer} />}
+      {['lock', 'sleep', 'off', 'restart'].includes(layer) && <Power mode={layer} setLayer={setLayer} open={open} system={system} />}
+      {tour.guide && <Tour tour={tour} open={open} />}
       {system.brightness < 100 && <div className="dimmer" style={{ opacity: (100 - system.brightness) / 100 }} />}
     </div>
   );

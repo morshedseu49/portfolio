@@ -18,7 +18,8 @@
 .menubar > button, .menu > button, .menu-list button, .menubar-app { height: 22px; padding: 0 10px; border-radius: 5px; line-height: 22px; white-space: nowrap; }
 .menubar > button:hover, .menu > button:hover, .menu > button[aria-expanded='true'] { background: rgb(255 255 255 / .2); }
 .menubar :focus-visible { outline-color: #fff; outline-offset: -2px; }
-.menubar-logo { display: grid; place-items: center; width: 19px; height: 19px; margin-right: 4px; border-radius: 50%; background: #fff; color: #0b2a5b; font-size: 12px; font-weight: 800; }
+.menubar .menu-M > button { padding: 0 5px; }
+.menubar-logo { display: grid; place-items: center; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%; background: #fff; color: #0b2a5b; font-size: 12px; font-weight: 800; }
 .menubar-app { font-weight: 700; }
 .menubar-strong { font-weight: 650; }
 .menubar-space { flex: 1; }
@@ -36,9 +37,14 @@
   color: var(--text);
   box-shadow: 0 0 0 1px var(--edge), 0 14px 36px rgb(0 0 0 / .35);
 }
-.menubar .menu-list button { display: flex; width: 100%; height: 28px; line-height: 28px; }
-.menubar .menu-list button:hover:enabled { background: var(--accent); color: var(--on-accent); }
-.menubar .menu-list button:disabled { color: var(--soft); opacity: .6; cursor: default; }
+.menu-list button, .menu-list a { display: flex; align-items: center; width: 100%; height: 28px; padding: 0 10px; border-radius: 5px; color: inherit; font-size: 13.500px; font-weight: 500; line-height: 28px; text-decoration: none; white-space: nowrap; }
+.menu-list [role='separator'] { height: 1px; margin: 5px 10px; background: var(--line); }
+.menu-list kbd { margin-left: auto; padding-left: 26px; color: var(--soft); font: 500 12.500px var(--font); }
+.menu-list button:hover kbd { color: inherit; }
+.context-menu { position: fixed; z-index: 100002; width: 210px; }
+.context-menu button:focus { outline: 0; background: var(--accent); color: var(--on-accent); }
+.menu-list button:hover:enabled, .menu-list a:hover { background: var(--accent); color: var(--on-accent); }
+.menu-list button:disabled { color: var(--soft); opacity: .6; cursor: default; }
 .menu-list span { width: 18px; }
 
 /* Status menus on the right of the menu bar */
@@ -113,10 +119,14 @@
 .panel-clock { width: 280px; }
 
 /* Desktop items */
-.desk-icons { position: absolute; top: 44px; right: 16px; display: grid; gap: 14px; }
-.desk-icons button { width: 92px; padding: 6px 4px; border-radius: 8px; color: #fff; font-size: 12.500px; font-weight: 550; line-height: 1.25; text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / .75); }
-.desk-icons button:hover { background: rgb(255 255 255 / .16); }
-.desk-icons svg { width: 58px; margin: 0 auto 5px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .3)); }
+.desk-icons li { position: fixed; width: 92px; }
+.desk-icons button, .desk-icons form { display: block; width: 92px; padding: 6px 4px; border-radius: 8px; color: #fff; font-size: 12.500px; font-weight: 550; line-height: 1.25; text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / .75); touch-action: none; user-select: none; -webkit-user-select: none; }
+.desk-icons button span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.desk-icons button:hover, .desk-icons form { background: rgb(255 255 255 / .16); }
+.desk-icons :focus-visible { outline-color: #fff; }
+.desk-icons .file-art { width: 56px; margin: 0 auto 4px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .3)); }
+.desk-icons input { width: 100%; padding: 1px 2px; border: 0; border-radius: 4px; background: var(--window); color: var(--text); font-size: 12.500px; text-align: center; }
+.desktop > main { position: absolute; inset: 0; }
 .sticky {
   position: absolute;
   top: 54px;
@@ -191,7 +201,7 @@
   z-index: 99999;
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: 9px;
   padding: 9px 12px 12px;
   translate: -50%;
   border-radius: 24px;
@@ -200,9 +210,11 @@
   backdrop-filter: blur(24px) saturate(1.5);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
 }
-.dock-item { position: relative; display: block; width: 52px; transform-origin: bottom; transition: width .16s, margin .16s; }
-.dock-item:hover { width: 74px; }
-.dock-item:has(+ .dock-item:hover), .dock-item:hover + .dock-item { width: 62px; }
+.dock { --item: min(var(--dock-size), (100vw - 200px) / 14); }
+.dock-item { position: relative; display: block; width: var(--item); transform-origin: bottom; transition: width .16s; }
+.magnify .dock-item:hover { width: calc(var(--item) * 1.42); }
+.magnify .dock-item:has(+ .dock-item:hover), .magnify .dock-item:hover + .dock-item { width: calc(var(--item) * 1.19); }
+.count { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #d5203a; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
 .dock-label {
   position: absolute;
   bottom: calc(100% + 12px);
@@ -221,3 +233,25 @@
 .dock-item:hover .dock-label, .dock-item:focus-visible .dock-label { opacity: 1; }
 .dock-dot { position: absolute; bottom: -8px; left: 50%; width: 5px; height: 5px; translate: -50%; border-radius: 50%; background: var(--text); }
 .dock-line { align-self: stretch; width: 1px; margin: 4px 2px; background: rgb(255 255 255 / .4); }
+
+/* Guide, bottom right */
+.guide { position: fixed; right: 14px; bottom: 16px; z-index: 0; display: grid; justify-items: end; gap: 10px; }
+.guide:has(.menu-list) { z-index: 99998; }
+.guide-button { height: 36px; padding: 0 18px; border-radius: 99px; background: var(--window); color: var(--text); font-weight: 650; box-shadow: 0 0 0 1px var(--edge), 0 6px 18px rgb(0 0 0 / .3); }
+.guide-button:hover { background: var(--fill); }
+.guide .menu-list { position: static; min-width: 200px; }
+.guide .menu-list button, .guide .menu-list a { height: 34px; line-height: 34px; }
+.guide-card { position: relative; margin-bottom: 28px; width: 286px; padding: 16px 18px 18px; border-radius: 16px; background: var(--window); box-shadow: 0 0 0 1px var(--edge), 0 16px 40px rgb(0 0 0 / .35); }
+.guide-card .button-row { margin-top: 12px; }
+.guide-card .button { min-height: 34px; padding: 0 14px; font-size: 14px; }
+
+@media (max-width: 1160px) {
+  .guide { display: none; }
+}
+@media (max-width: 1000px) {
+  .menubar .menubar-strong { display: none; }
+}
+@media (max-width: 860px) {
+  .menubar .menu > button { padding: 0 7px; }
+  .menubar .menu-Edit { display: none; }
+}

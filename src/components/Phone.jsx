@@ -1,26 +1,33 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import AppIcon from './AppIcon';
 import ThemeGlyph from './ThemeGlyph';
 import Search from './Search';
-import { apps } from '../data/apps';
+import Tour from './Tour';
+import { allApps, apps } from '../data/apps';
 import { appViews } from '../apps';
 import { live, projects } from '../data/projects';
+import { threads } from '../data/questions';
 import { experiences } from '../data/experiences';
 import { external, github, linkedin } from '../data/links';
 import portrait from '../assets/images/morshed-cutout.webp';
 
-const grid = ['notes', 'projects', 'terminal', 'resume', 'settings'];
-const dock = ['quickview', 'projects', 'resume', 'contact'];
+const dock = ['notes', 'messages', 'projects', 'music'];
+const grid = ['quickview', 'casestudies', 'contact', 'resume', 'calendar', 'arcade', 'playbook', 'settings'];
+const second = allApps.filter((id) => ![...dock, ...grid, 'launchpad', 'bin'].includes(id));
 
-export default function Phone({ appearance, searching, setSearching }) {
+export default function Phone({ appearance, system, desk, tour, layer, setLayer }) {
   const [current, setCurrent] = useState(null);
+  const [page, setPage] = useState(0);
+  const pages = useRef(null);
 
   // Opening an app adds a history entry, so the phone's back button returns to the home screen.
   const open = (id, value) => {
+    if (id === 'launchpad') { if (current) window.history.back(); return; }
     const next = { id, target: value ? { value, key: Date.now() } : null };
     if (current) window.history.replaceState({ app: true }, '');
     else window.history.pushState({ app: true }, '');
     setCurrent(next);
+    desk.visit(id);
   };
 
   useEffect(() => {
@@ -29,7 +36,8 @@ export default function Phone({ appearance, searching, setSearching }) {
     return () => window.removeEventListener('popstate', back);
   }, []);
 
-  const search = searching && <Search open={open} onClose={() => setSearching(false)} />;
+  const search = layer === 'search' && <Search open={open} onClose={() => setLayer(null)} />;
+  const shared = { open, appearance, system, desk, tour, isPhone: true, active: true };
 
   if (current) {
     const View = appViews[current.id];
@@ -40,13 +48,16 @@ export default function Phone({ appearance, searching, setSearching }) {
           <h1>{apps[current.id].name}</h1>
         </header>
         <div className="window-body" key={current.id}>
-          <View target={current.target} open={open} appearance={appearance} />
+          <Suspense fallback={<p className="empty">Loading…</p>}><View {...shared} target={current.target} /></Suspense>
         </div>
         {search}
+        {tour.guide && <Tour tour={tour} open={open} />}
       </main>
     );
   }
 
+  const unread = threads.length - desk.read.length;
+  const badge = (id) => id === 'messages' && unread > 0 && <span className="count">{unread}<span className="sr-only"> new</span></span>;
   const appButton = (id) => (
     <button type="button" className="phone-icon" key={id} onClick={() => open(id)}>
       <AppIcon id={id} /><span>{apps[id].name}</span>
@@ -69,30 +80,40 @@ export default function Phone({ appearance, searching, setSearching }) {
           <ThemeGlyph dark={appearance.dark} />
         </button>
       </div>
-      <div className="widgets">
-        <button type="button" className="widget" onClick={() => open('notes', 'role-0')}>
-          <strong>Work</strong>
-          {experiences.map((job) => (
-            <span className="widget-row" key={job.role}><b>{job.role.replace(' Software Engineer', '')}</b>{job.date}</span>
-          ))}
-        </button>
-        <button type="button" className="widget widget-yellow" onClick={() => open('projects')}>
-          <strong>Start here 👋</strong>
-          <span className="widget-number">{projects.length}</span>
-          <span>projects, {live.length} public</span>
-          <span className="widget-button">See all</span>
-        </button>
+      <div className="phone-pages" ref={pages} onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+        <div>
+          <div className="widgets">
+            <button type="button" className="widget" onClick={() => open('notes', 'role-0')}>
+              <strong>Work</strong>
+              {experiences.map((job) => (
+                <span className="widget-row" key={job.role}><b>{job.role.replace(' Software Engineer', '')}</b>{job.date}</span>
+              ))}
+            </button>
+            <button type="button" className="widget widget-yellow" onClick={() => open('projects')}>
+              <strong>Start here 👋</strong>
+              <span className="widget-number">{projects.length}</span>
+              <span>projects, {live.length} public</span>
+              <span className="widget-button">See all</span>
+            </button>
+          </div>
+          <div className="phone-grid">{grid.map(appButton)}</div>
+        </div>
+        <div>
+          <div className="phone-grid">
+            {second.map(appButton)}
+            {[['github', github], ['linkedin', linkedin]].map(([id, link]) => (
+              <a className="phone-icon" key={id} href={link.href} {...external}><AppIcon id={id} /><span>{link.title}</span></a>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="phone-grid">
-        {grid.map(appButton)}
-        {[['github', github], ['linkedin', linkedin]].map(([id, link]) => (
-          <a className="phone-icon" key={id} href={link.href} {...external}><AppIcon id={id} /><span>{link.title}</span></a>
-        ))}
+      <div className="phone-dots">
+        {[0, 1].map((i) => <button type="button" key={i} aria-label={`Page ${i + 1}`} aria-current={page === i || undefined} onClick={() => pages.current.scrollTo({ left: i * pages.current.clientWidth, behavior: 'smooth' })} />)}
       </div>
-      <button type="button" className="phone-search" onClick={() => setSearching(true)}>Search</button>
+      <button type="button" className="phone-search" onClick={() => setLayer('search')}>Search</button>
       <nav className="phone-dock" aria-label="Favourite apps">
         {dock.map((id) => (
-          <button type="button" key={id} aria-label={apps[id].name} onClick={() => open(id)}><AppIcon id={id} /></button>
+          <button type="button" key={id} aria-label={apps[id].name} onClick={() => open(id)}><AppIcon id={id} />{badge(id)}</button>
         ))}
       </nav>
       {search}

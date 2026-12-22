@@ -68,13 +68,16 @@ export function useMusic(volume) {
     audio.current.context.resume();
     setPlaying(true);
   };
-  const skip = (step) => { setIndex((index + step + tracks.length) % tracks.length); start(); };
+  const play = (choice) => { setIndex((choice + tracks.length) % tracks.length); start(); };
 
   return {
     playing,
+    index,
+    tracks: tracks.map((item) => item.name),
+    play,
     title: playing ? track.name : 'Not Playing',
     toggle: () => (playing ? setPlaying(false) : start()),
-    next: () => skip(1),
-    previous: () => skip(-1),
+    next: () => play(index + 1),
+    previous: () => play(index - 1),
   };
 }

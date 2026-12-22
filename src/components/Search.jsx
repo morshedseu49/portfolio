@@ -1,21 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import AppIcon from './AppIcon';
-import { apps, dockApps } from '../data/apps';
+import Dialog from './Dialog';
+import { allApps, apps } from '../data/apps';
 import { notes } from '../data/notes';
 import { projects } from '../data/projects';
-import { github, linkedin } from '../data/links';
+import { email, github, linkedin, resumeUrl } from '../data/links';
 
 const items = [
-  ...dockApps.map((id) => ({ title: apps[id].name, kind: 'App', icon: id, app: id })),
+  ...['notes', 'projects', 'messages', 'quickview', 'calendar', 'settings', 'finder', 'arcade', ...allApps]
+    .filter((id, i, list) => list.indexOf(id) === i)
+    .map((id) => ({ title: apps[id].name, kind: 'App', icon: id, app: id, words: apps[id].blurb })),
   ...projects.map((project) => ({ title: project.title, kind: 'Project', icon: 'projects', app: 'projects', target: project.title, words: `${project.sub} ${project.points.join(' ')}` })),
   ...notes.map((note) => ({ title: note.title, kind: 'Note', icon: 'notes', app: 'notes', target: note.id, words: `${note.preview} ${note.keywords || ''}` })),
-  { title: 'GitHub', kind: 'Link', icon: 'github', href: github.href },
   { title: 'LinkedIn', kind: 'Link', icon: 'linkedin', href: linkedin.href },
+  { title: 'GitHub', kind: 'Link', icon: 'github', href: github.href },
+  { title: 'Email me', kind: email.value, icon: 'contact', app: 'contact' },
+  { title: 'Download resume', kind: 'PDF', icon: 'resume', href: resumeUrl },
 ];
+const suggestions = [...items.slice(0, 8), ...items.slice(-4)];
 
 function find(query) {
   const text = query.trim().toLowerCase();
-  if (!text) return items.filter((item) => item.kind === 'App');
+  if (!text) return suggestions;
   const score = (item) => {
     const title = item.title.toLowerCase();
     if (title.startsWith(text)) return 3;
@@ -26,22 +32,15 @@ function find(query) {
 }
 
 export default function Search({ onClose, open }) {
-  const dialog = useRef(null);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
   const results = find(query);
+  const suggesting = !query.trim();
 
-  useEffect(() => {
-    const element = dialog.current;
-    element.showModal();
-    return () => element.close();
-  }, []);
   useEffect(() => { document.getElementById(`result-${index}`)?.scrollIntoView({ block: 'nearest' }); }, [index]);
 
   const choose = (item) => {
     if (!item) return;
-    // Opening an app can unmount this dialog before its close event fires, so report it here too.
-    dialog.current.close();
     onClose();
     if (item.href) window.open(item.href, '_blank', 'noopener,noreferrer');
     else open(item.app, item.target);
@@ -59,7 +58,7 @@ export default function Search({ onClose, open }) {
   };
 
   return (
-    <dialog ref={dialog} className="spotlight" aria-label="Search" onClose={onClose} onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
+    <Dialog className="spotlight" label="Search" onClose={onClose}>
       <div className="spotlight-box">
         <input
           type="text"
@@ -75,15 +74,15 @@ export default function Search({ onClose, open }) {
           onChange={(e) => { setQuery(e.target.value); setIndex(0); }}
           onKeyDown={onKeyDown}
         />
-        <ul id="search-results" role="listbox" aria-label="Results">
+        <ul id="search-results" className={suggesting ? 'suggesting' : undefined} role="listbox" aria-label={suggesting ? 'Suggestions' : 'Results'}>
           {results.map((item, i) => (
-            <li key={`${item.kind}-${item.title}`} id={`result-${i}`} role="option" aria-selected={i === index} onPointerMove={() => setIndex(i)} onClick={() => choose(item)}>
+            <li key={`${item.kind}-${item.title}`} id={`result-${i}`} className={item.kind === 'App' ? 'is-app' : undefined} role="option" aria-selected={i === index} onPointerMove={() => setIndex(i)} onClick={() => choose(item)}>
               <AppIcon id={item.icon} /><strong>{item.title}</strong><span>{item.kind}</span>
             </li>
           ))}
         </ul>
         {results.length === 0 && <p className="empty">Nothing matches “{query}”.</p>}
       </div>
-    </dialog>
+    </Dialog>
   );
 }

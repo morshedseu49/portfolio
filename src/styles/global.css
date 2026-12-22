@@ -4,6 +4,8 @@
 @import './apps.css';
 @import './phone.css';
 @import './search.css';
+@import './more.css';
+@import './layers.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -24,6 +26,7 @@ a, .link { color: var(--accent); text-decoration: underline; text-underline-offs
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .app-icon { width: 100%; border-radius: 23%; box-shadow: 0 2px 6px rgb(0 0 0 / .28); }
 .avatar { display: block; flex: none; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: #ffc62e; }
 .avatar img { width: 190%; max-width: none; margin: 4% 0 0 -43%; }

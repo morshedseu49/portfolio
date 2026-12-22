@@ -1,9 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { email, external, github, linkedin, phone } from '../data/links';
 
-export default function Contact() {
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
+export default function Contact({ target }) {
+  const [subject, setSubject] = useState(target?.value.subject || '');
+  const [message, setMessage] = useState(target?.value.body || '');
+  useEffect(() => {
+    if (!target) return;
+    setSubject(target.value.subject);
+    setMessage(target.value.body);
+  }, [target]);
 
   const send = (e) => {
     e.preventDefault();
