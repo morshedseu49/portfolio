@@ -3,6 +3,7 @@ import AppIcon from './AppIcon';
 import ThemeGlyph from './ThemeGlyph';
 import Search from './Search';
 import Tour from './Tour';
+import Weather from './Weather';
 import { allApps, apps } from '../data/apps';
 import { appViews } from '../apps';
 import { live, projects } from '../data/projects';
@@ -99,6 +100,7 @@ export default function Phone({ appearance, system, desk, tour, layer, setLayer 
           <div className="phone-grid">{grid.map(appButton)}</div>
         </div>
         <div>
+          <Weather clock24={system.prefs.clock24} />
           <div className="phone-grid">
             {second.map(appButton)}
             {[['github', github], ['linkedin', linkedin]].map(([id, link]) => (
