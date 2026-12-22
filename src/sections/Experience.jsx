@@ -9,7 +9,7 @@ export default function Experience() {
           {experiences.map((exp) => (
             <li className="role" key={exp.role}>
               <p className="role-date">{exp.date}</p>
-              <div>
+              <div className="role-body">
                 <h3>{exp.role}</h3>
                 <p className="meta">{exp.company}</p>
                 <ul className="points">

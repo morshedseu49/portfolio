@@ -1,5 +1,6 @@
 export const projects = [
   {
+    id: 'avmis',
     title: 'Ansar & VDP Management and Information System (AVMIS)',
     sub: 'Government Platform',
     points: [
@@ -11,6 +12,7 @@ export const projects = [
     linkText: 'avmis.ansarvdp.gov.bd',
   },
   {
+    id: 'stdms',
     title: 'Short-Term Deployment Management System (STDMS)',
     sub: 'Paramilitary Force Platform',
     points: [
@@ -21,6 +23,7 @@ export const projects = [
     linkText: 'stdms.ansarvdp.gov.bd',
   },
   {
+    id: 'hsia',
     title: 'HSIA Web Portal',
     sub: 'High-Traffic Airport Portal',
     points: [
@@ -39,6 +42,7 @@ export const projects = [
     linkText: 'Confidential',
   },
   {
+    id: 'dscsc',
     title: 'DSCSC Portal',
     sub: 'Military Education Platform',
     points: [

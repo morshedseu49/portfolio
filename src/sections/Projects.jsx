@@ -1,3 +1,4 @@
+import ProjectArt from '../components/ProjectArt';
 import { projects } from '../data/projects';
 
 const live = projects.filter((p) => p.link);
@@ -10,20 +11,23 @@ export default function Projects() {
         <h2>Projects</h2>
         <p className="lede">Enterprise and government-scale solutions built for real users.</p>
 
-        {live.map((p) => (
-          <article className="project" key={p.title}>
-            <div>
-              <h3>{p.title}</h3>
-              <p className="meta">{p.sub}</p>
-            </div>
-            <div>
-              <ul className="points">
-                {p.points.map((point) => <li key={point}>{point}</li>)}
-              </ul>
-              <a className="text-link" href={p.link} target="_blank" rel="noopener noreferrer">{p.linkText}</a>
-            </div>
-          </article>
-        ))}
+        <div className="projects">
+          {live.map((p) => (
+            <article className={`project project-${p.id}`} key={p.id}>
+              <ProjectArt id={p.id} />
+              <div className="project-text">
+                <h3>{p.title}</h3>
+                <p className="project-sub">{p.sub}</p>
+                <ul className="points">
+                  {p.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+                <a className="project-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                  Visit {p.linkText}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
 
         <div className="small-projects">
           {other.map((p) => (

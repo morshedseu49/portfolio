@@ -11,7 +11,9 @@ export default function Skills() {
           {rows.map((row) => (
             <div key={row.title}>
               <dt>{row.title}</dt>
-              <dd>{row.skills.join(', ')}</dd>
+              <dd>
+                <ul>{row.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+              </dd>
             </div>
           ))}
         </dl>

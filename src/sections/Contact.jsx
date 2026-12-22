@@ -5,6 +5,7 @@ const [email, ...others] = contactInfo;
 export default function Contact() {
   return (
     <section id="contact" className="contact">
+      <div className="plaid" aria-hidden="true" />
       <div className="wrap">
         <h2>Let's work together</h2>
         <p className="lede">Have a project in mind or a role to fill? I'd love to hear from you.</p>
