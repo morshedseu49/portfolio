@@ -1,6 +1,5 @@
 export const projects = [
   {
-    icon: 'bi-shield-lock',
     title: 'Ansar & VDP Management and Information System (AVMIS)',
     sub: 'Government Platform',
     points: [
@@ -12,9 +11,8 @@ export const projects = [
     linkText: 'avmis.ansarvdp.gov.bd',
   },
   {
-    icon: 'bi-people',
     title: 'Short-Term Deployment Management System (STDMS)',
-    sub: 'Paramount Force Platform',
+    sub: 'Paramilitary Force Platform',
     points: [
       'Engineered an automated deployment and payroll generation system for paramilitary forces, integrating real-time MFS account validation.',
       'Implemented secure MFS-based disbursement engines and dynamic reporting modules for fund distribution with comprehensive audit trails.',
@@ -23,7 +21,6 @@ export const projects = [
     linkText: 'stdms.ansarvdp.gov.bd',
   },
   {
-    icon: 'bi-airplane-engines',
     title: 'HSIA Web Portal',
     sub: 'High-Traffic Airport Portal',
     points: [
@@ -33,7 +30,6 @@ export const projects = [
     linkText: 'hsia.gov.bd',
   },
   {
-    icon: 'bi-chat-dots',
     title: 'CRM System for HSIA',
     sub: 'Communication CRM',
     points: [
@@ -43,7 +39,6 @@ export const projects = [
     linkText: 'Confidential',
   },
   {
-    icon: 'bi-mortarboard',
     title: 'DSCSC Portal',
     sub: 'Military Education Platform',
     points: [
@@ -53,7 +48,6 @@ export const projects = [
     linkText: 'dscsc.mil.bd',
   },
   {
-    icon: 'bi-file-earmark-check',
     title: 'Online Exam Management System',
     sub: 'City Bank',
     points: [
@@ -63,7 +57,6 @@ export const projects = [
     linkText: 'Confidential',
   },
   {
-    icon: 'bi-laptop',
     title: 'MAC Finder Application',
     sub: 'Node.js Utility',
     points: [

@@ -1,67 +1,29 @@
-import { useState, useEffect } from 'react';
-import { useScrollPosition } from '../../hooks/useScrollPosition';
+import { useState } from 'react';
 import { navLinks } from '../../data/navigation';
-import { scrollToSection } from '../../utils/helpers';
 
 export default function Navbar() {
-  const scrollY = useScrollPosition();
-  const [activeSection, setActiveSection] = useState('home');
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const pos = window.scrollY + 120;
-      let current = 'home';
-      navLinks.forEach(({ id }) => {
-        const el = document.getElementById(id);
-        if (el && pos >= el.offsetTop) {
-          current = id;
-        }
-      });
-      setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    scrollToSection(id);
-  };
-
-  const isScrolled = scrollY > 60;
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <nav className={`navbar navbar-expand-lg fixed-top main-nav ${isScrolled ? 'scrolled' : ''}`} id="mainNav">
-      <div className="container">
+    <header className="site-header" onKeyDown={(e) => e.key === 'Escape' && close()}>
+      <div className="wrap header-row">
+        <a className="site-name" href="#home" onClick={close}>Golam Morshed</a>
         <button
-          className="navbar-toggler"
+          className="menu-button"
           type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-controls="navMenu"
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(!open)}
         >
-          <span className="navbar-toggler-icon"></span>
+          {open ? 'Close' : 'Menu'}
         </button>
-        <div className={`collapse navbar-collapse ${menuOpen ? 'show' : ''}`} id="navMenu">
-          <ul className="navbar-nav mx-auto align-items-lg-center">
-            {navLinks.map((link) => (
-              <li className="nav-item" key={link.id}>
-                <a
-                  className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
-                  href={`#${link.id}`}
-                  onClick={(e) => handleNavClick(e, link.id)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <nav id="site-nav" className={open ? 'site-nav open' : 'site-nav'} aria-label="Main">
+          {navLinks.map((link) => (
+            <a key={link.id} href={`#${link.id}`} onClick={close}>{link.label}</a>
+          ))}
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }

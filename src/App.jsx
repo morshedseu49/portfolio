@@ -1,46 +1,26 @@
-import './styles/global.css';
-
-import { useState, useEffect } from 'react';
-import Preloader from './components/common/Preloader';
 import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
 import Hero from './sections/Hero';
-import About from './sections/About';
+import Projects from './sections/Projects';
 import Experience from './sections/Experience';
 import Skills from './sections/Skills';
-import Projects from './sections/Projects';
+import About from './sections/About';
 import Contact from './sections/Contact';
-import Footer from './components/layout/Footer';
-import BackToTop from './components/common/BackToTop';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const handleLoad = () => {
-      setTimeout(() => setLoading(false), 500);
-    };
-    if (document.readyState === 'complete') {
-      handleLoad();
-    } else {
-      window.addEventListener('load', handleLoad);
-      return () => window.removeEventListener('load', handleLoad);
-    }
-  }, []);
-
   return (
     <>
-      {loading && <Preloader />}
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <About />
+        <Projects />
         <Experience />
         <Skills />
-        <Projects />
+        <About />
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
     </>
   );
 }

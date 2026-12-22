@@ -1,47 +1,37 @@
-import { useScrollReveal } from '../hooks/useScrollReveal';
 import { projects } from '../data/projects';
 
+const live = projects.filter((p) => p.link);
+const other = projects.filter((p) => !p.link);
+
 export default function Projects() {
-  const ref = useScrollReveal();
-
   return (
-    <section id="projects" className="section section-alt" ref={ref}>
-      <div className="container">
-        <div className="section-head reveal">
-          <span className="section-tag">My Work</span>
-          <h2 className="section-title">Featured <span className="gradient-text">Projects</span></h2>
-          <p className="section-sub">Enterprise and government-scale solutions built for real users.</p>
-        </div>
+    <section id="projects" className="section">
+      <div className="wrap">
+        <h2>Projects</h2>
+        <p className="lede">Enterprise and government-scale solutions built for real users.</p>
 
-        <div className="row g-4">
-          {projects.map((p, i) => (
-            <div className={`col-md-6 col-xl-4 reveal ${(i + 1) % 2 === 0 ? 'reveal-delay-1' : ''}`} key={i}>
-              <div className="project-card">
-                <div className="project-head">
-                  <div className="project-icon"><i className={`bi ${p.icon}`}></i></div>
-                  <div>
-                    <div className="project-title">{p.title}</div>
-                    <div className="project-sub">{p.sub}</div>
-                  </div>
-                </div>
-                <div className="project-body">
-                  <ul>
-                    {p.points.map((pt, j) => (
-                      <li key={j}>{pt}</li>
-                    ))}
-                  </ul>
-                  {p.link ? (
-                    <a href={p.link} target="_blank" rel="noopener noreferrer" className="project-link mt-3">
-                      {p.linkText} <i className="bi bi-box-arrow-up-right"></i>
-                    </a>
-                  ) : (
-                    <span className="project-link mt-3" style={{ cursor: 'default', WebkitTextFillColor: 'var(--text-muted)' }}>
-                      {p.linkText} <i className="bi bi-lock"></i>
-                    </span>
-                  )}
-                </div>
-              </div>
+        {live.map((p) => (
+          <article className="project" key={p.title}>
+            <div>
+              <h3>{p.title}</h3>
+              <p className="meta">{p.sub}</p>
             </div>
+            <div>
+              <ul className="points">
+                {p.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+              <a className="text-link" href={p.link} target="_blank" rel="noopener noreferrer">{p.linkText}</a>
+            </div>
+          </article>
+        ))}
+
+        <div className="small-projects">
+          {other.map((p) => (
+            <article key={p.title}>
+              <h3>{p.title}</h3>
+              <p className="meta">{p.sub}, {p.linkText.toLowerCase()}</p>
+              {p.points.map((point) => <p key={point}>{point}</p>)}
+            </article>
           ))}
         </div>
       </div>

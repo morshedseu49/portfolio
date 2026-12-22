@@ -1,35 +1,24 @@
-import { useScrollReveal } from '../hooks/useScrollReveal';
 import { experiences } from '../data/experiences';
 
 export default function Experience() {
-  const ref = useScrollReveal();
-
   return (
-    <section id="experience" className="section section-alt" ref={ref}>
-      <div className="container">
-        <div className="section-head reveal">
-          <span className="section-tag">Career Path</span>
-          <h2 className="section-title">Work <span className="gradient-text">Experience</span></h2>
-          <p className="section-sub">A journey of building scalable, enterprise-grade software solutions.</p>
-        </div>
-
-        <div className="timeline">
-          {experiences.map((exp, i) => (
-            <div className="timeline-item reveal" key={i}>
-              <div className="timeline-dot"></div>
-              <div className="timeline-card">
-                <div className="timeline-role">{exp.role}</div>
-                <div className="timeline-company">{exp.company}</div>
-                <span className="timeline-date">{exp.date}</span>
-                <ul>
-                  {exp.points.map((point, j) => (
-                    <li key={j}>{point}</li>
-                  ))}
+    <section id="experience" className="section section-tint">
+      <div className="wrap">
+        <h2>Experience</h2>
+        <ol className="roles">
+          {experiences.map((exp) => (
+            <li className="role" key={exp.role}>
+              <p className="role-date">{exp.date}</p>
+              <div>
+                <h3>{exp.role}</h3>
+                <p className="meta">{exp.company}</p>
+                <ul className="points">
+                  {exp.points.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
