@@ -25,7 +25,8 @@
 .phone-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
 .phone-icon { display: grid; justify-items: center; gap: 6px; color: #fff; font-size: 12.500px; font-weight: 550; text-align: center; text-decoration: none; text-shadow: 0 1px 3px rgb(0 0 0 / .75); }
 .phone-icon .app-icon, .phone-dock .app-icon { width: 60px; }
-.phone-dock { display: flex; justify-content: space-around; margin-top: auto; padding: 13px 10px; border-radius: 30px; background: var(--glass); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.phone-search { align-self: center; min-height: 40px; margin-top: auto; padding: 0 26px; border-radius: 99px; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-weight: 600; }
+.phone-dock { display: flex; justify-content: space-around; padding: 13px 10px; border-radius: 30px; background: var(--glass); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 
 .phone-app { display: flex; flex-direction: column; height: 100dvh; background: var(--window); }
 .phone-bar { position: relative; flex: none; display: flex; align-items: center; min-height: 52px; padding: env(safe-area-inset-top) 8px 0; border-bottom: 1px solid var(--line); background: var(--bar); }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AppIcon from './AppIcon';
-import { ThemeGlyph } from './MenuBar';
+import ThemeGlyph from './ThemeGlyph';
+import Search from './Search';
 import { apps } from '../data/apps';
 import { appViews } from '../apps';
 import { live, projects } from '../data/projects';
@@ -11,7 +12,7 @@ import portrait from '../assets/images/morshed-cutout.webp';
 const grid = ['notes', 'projects', 'terminal', 'resume', 'settings'];
 const dock = ['quickview', 'projects', 'resume', 'contact'];
 
-export default function Phone({ appearance }) {
+export default function Phone({ appearance, searching, setSearching }) {
   const [current, setCurrent] = useState(null);
 
   // Opening an app adds a history entry, so the phone's back button returns to the home screen.
@@ -28,6 +29,8 @@ export default function Phone({ appearance }) {
     return () => window.removeEventListener('popstate', back);
   }, []);
 
+  const search = searching && <Search open={open} onClose={() => setSearching(false)} />;
+
   if (current) {
     const View = appViews[current.id];
     return (
@@ -39,6 +42,7 @@ export default function Phone({ appearance }) {
         <div className="window-body" key={current.id}>
           <View target={current.target} open={open} appearance={appearance} />
         </div>
+        {search}
       </main>
     );
   }
@@ -85,11 +89,13 @@ export default function Phone({ appearance }) {
           <a className="phone-icon" key={id} href={link.href} {...external}><AppIcon id={id} /><span>{link.title}</span></a>
         ))}
       </div>
+      <button type="button" className="phone-search" onClick={() => setSearching(true)}>Search</button>
       <nav className="phone-dock" aria-label="Favourite apps">
         {dock.map((id) => (
           <button type="button" key={id} aria-label={apps[id].name} onClick={() => open(id)}><AppIcon id={id} /></button>
         ))}
       </nav>
+      {search}
     </main>
   );
 }
